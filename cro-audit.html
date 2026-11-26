@@ -499,7 +499,7 @@ function applyScan(d){
 }
 
 /* One-click scan: public pages via the fetch proxy */
-const PROXY_DEFAULT = '';
+const PROXY_DEFAULT = 'https://vikst-cro-proxy.restless-scene-5d99.workers.dev/';
 const proxyUrl = () => { try { return localStorage.getItem('vikst-proxy') || PROXY_DEFAULT; } catch(e) { return PROXY_DEFAULT; } };
 $('#proxy').value = proxyUrl();
 $('#proxy').addEventListener('input', e => { try { localStorage.setItem('vikst-proxy', e.target.value.trim()); } catch(_){} });
