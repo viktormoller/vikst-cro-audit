@@ -51,6 +51,21 @@ label.f input:focus,label.f select:focus,textarea:focus{outline:2px solid var(--
 .drop.over,.drop:hover{border-color:var(--blue);background:var(--blue-soft)}
 code{font:12.5px ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--bg);border:1px solid var(--line);padding:2px 6px;border-radius:6px}
 .scaninfo{margin-top:12px;font-size:13px}
+.go{display:flex;gap:10px;margin-top:22px}
+.go input{flex:1;min-width:0;padding:14px 18px;border:1px solid var(--line);border-radius:999px;background:var(--panel);font-size:16px}
+.go input:focus{outline:2px solid var(--blue-soft);border-color:var(--blue)}
+.go .btn.primary{padding:12px 12px 12px 22px;font-size:15px}
+.go .btn.primary:disabled{opacity:.7;cursor:wait}
+.prog{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:4px;font-size:13px;color:var(--muted)}
+.prog[hidden]{display:none}
+.prog li::before{content:"\25CB";display:inline-block;width:18px}
+.prog li.done{color:var(--ink)}
+.prog li.done::before{content:"\2713";color:var(--good)}
+.prog li.now{color:var(--ink);font-weight:600}
+.prog li.now::before{content:"\25CF";color:var(--blue)}
+details.more{margin-top:14px;font-size:13px}
+details.more summary{cursor:pointer;color:var(--muted)}
+@media (max-width:640px){.go{flex-direction:column}}
 .scaninfo .warn{color:var(--warn);margin-top:4px}
 .note{font-size:12.5px;color:var(--muted);margin-top:10px}
 /* Audit */
@@ -198,11 +213,11 @@ td{padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
 <section class="view on" id="v-setup"><div class="wrap">
   <div class="eyebrow">Step 1 of 3</div>
   <h1>Which store are we auditing?</h1>
-  <p class="muted" style="margin:0">Run the scanner first to pre-fill ~20 checks with evidence, then confirm the rest by walking the buying path on a phone.</p>
+  <p class="muted" style="margin:0">Paste the store link and hit Scan. It reads the public buying path, pre-fills ~20 checks with evidence and runs mobile PageSpeed. Then confirm the rest on a phone.</p>
+  <form class="go" id="goForm"><input id="url" placeholder="yourstore.com" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="btn primary" id="bScan" type="submit"><span>Scan store</span> <i>→</i></button></form>
   <div class="setup">
     <div class="card">
       <div class="fields">
-        <label class="f full">Store URL<input id="url" placeholder="yourstore.com" inputmode="url"></label>
         <label class="f">Brand name<input id="name" placeholder="Brand"></label>
         <label class="f">Main market<select id="market">
           <option value="gcc">GCC (UAE, KSA, Kuwait, Qatar...)</option><option value="lb">Lebanon</option>
@@ -228,14 +243,18 @@ td{padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
     <div style="display:grid;gap:20px;align-content:start">
       <div class="card">
         <h3>Automated scan</h3>
-        <p class="muted" style="margin:6px 0 12px;font-size:13px">In Terminal, from this folder:</p>
-        <code id="scanCmd">python3 cro-scan.py yourstore.com</code>
-        <div class="drop" id="drop" style="margin-top:14px"><b>Drop the scan file here</b><div class="muted" style="font-size:13px">or click to choose <code>*-scan.json</code></div></div>
+        <p class="muted" style="margin:6px 0 0;font-size:13px">Home, collection, one product and the policies, ~20s.</p>
+        <ul class="prog" id="scanProg" hidden></ul>
         <div class="scaninfo" id="scanInfo"></div>
+        <details class="more"><summary>Offline scan file / scanner settings</summary>
+          <p class="muted" style="margin:10px 0 8px">In Terminal: <code id="scanCmd">python3 cro-scan.py yourstore.com</code></p>
+          <div class="drop" id="drop"><b>Drop the scan file here</b><div class="muted" style="font-size:13px">or click to choose <code>*-scan.json</code></div></div>
+          <label class="f" style="margin-top:12px">Fetch proxy URL<input id="proxy" placeholder="https://vikst-cro-proxy.xxx.workers.dev" autocomplete="off"></label>
+        </details>
       </div>
       <div class="card">
         <h3>Mobile speed (Google PageSpeed)</h3>
-        <p class="muted" style="margin:6px 0 12px;font-size:13px">Runs Lighthouse on the home page, mobile. Takes ~30s.</p>
+        <p class="muted" style="margin:6px 0 12px;font-size:13px">Runs with the scan (Lighthouse, home page, mobile, ~30s).</p>
         <label class="f" style="margin-bottom:10px">Google API key (free, one-time)<input id="psiKey" placeholder="Paste key - stays in this browser" autocomplete="off"></label>
         <button class="btn" id="bPsi">Run PageSpeed</button>
         <div class="scaninfo" id="psiInfo"></div>
@@ -268,6 +287,7 @@ td{padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
 
 <div class="toast" id="toast"></div>
 
+<script src="scan.js"></script>
 <script>
 /* ------------------------------------------------------------------ */
 /* Check library. impact 1-3, effort S/M/L, auto = filled by cro-scan */
@@ -417,9 +437,10 @@ function renderScanInfo(){
     + (s.meta?.platform ? ` · ${esc(s.meta.platform)}` : '')
     + (s.warnings || []).map(w => `<div class="warn">! ${esc(w)}</div>`).join('');
 }
+let psiMsg = '';
 function renderPsiInfo(){
   const p = S.psi, el = $('#psiInfo');
-  el.innerHTML = p ? `<b>Score ${p.score}/100</b> · LCP ${esc(p.lcp)} · TBT ${esc(p.tbt)} · ${esc(p.weight)}` : '';
+  el.innerHTML = psiMsg ? psiMsg : p ? `<b>Score ${p.score}/100</b> · LCP ${esc(p.lcp)} · TBT ${esc(p.tbt)} · ${esc(p.weight)}` : '';
 }
 
 function applyScan(d){
@@ -437,11 +458,44 @@ function applyScan(d){
   save(); fillSetup(); toast(`Scan imported: ${n} checks pre-filled`);
 }
 
+/* One-click scan: public pages via the fetch proxy + PageSpeed, in parallel */
+const PROXY_DEFAULT = '';
+const proxyUrl = () => { try { return localStorage.getItem('vikst-proxy') || PROXY_DEFAULT; } catch(e) { return PROXY_DEFAULT; } };
+$('#proxy').value = proxyUrl();
+$('#proxy').addEventListener('input', e => { try { localStorage.setItem('vikst-proxy', e.target.value.trim()); } catch(_){} });
+const hostOf = u => (u || '').trim().replace(/^https?:\/\//i, '').replace(/^www\./i, '').replace(/[\/?#].*$/, '').toLowerCase();
+const STEPS = ['Home page', 'Product catalogue', 'Product page', 'Collection page', 'Policies'];
+async function runScan(){
+  const url = ($('#url').value || '').trim().replace(/\/+$/, '');
+  if (!url) { $('#url').focus(); toast('Paste the store link first'); return; }
+  const proxy = proxyUrl();
+  if (!proxy) { $('#scanInfo').innerHTML = '<span style="color:var(--bad)">Scanner proxy not set up yet - add it under "Offline scan file / scanner settings", or use the offline scan file.</span>'; return; }
+  const other = S.scan && hostOf(S.scan.url) !== hostOf(url);
+  if (other && Object.values(S.checks).some(c => c.status && !c.auto) && !confirm('This audit has answers for ' + hostOf(S.scan.url) + '. Start a new audit for ' + hostOf(url) + '?')) return;
+  if (other) { S = blank(); }
+  S.store.url = url.replace(/^https?:\/\//i, ''); save(); fillSetup();
+  const b = $('#bScan'), lbl = b.querySelector('span'); b.disabled = true; lbl.textContent = 'Scanning...';
+  const prog = $('#scanProg'); prog.hidden = false; $('#scanInfo').innerHTML = '';
+  prog.innerHTML = STEPS.map(s => `<li>${s}</li>`).join('');
+  const mark = step => { let past = true; $$('#scanProg li').forEach(li => { const now = li.textContent === step; if (now) past = false; li.className = now ? 'now' : past ? 'done' : ''; }); };
+  const psi = runPsi();
+  try {
+    const d = await vikstScan(url, proxy, mark);
+    if (d.error) throw new Error(d.error);
+    applyScan(d);
+  } catch(e) {
+    $('#scanInfo').innerHTML = `<span style="color:var(--bad)">Scan failed: ${esc(e.message)}. Check the link and try again.</span>`;
+  }
+  prog.hidden = true; b.disabled = false; lbl.textContent = 'Scan store';
+  await psi;
+}
+$('#goForm').addEventListener('submit', e => { e.preventDefault(); runScan(); });
+
 async function runPsi(){
   const url = S.store.url; if (!url) { toast('Add the store URL first'); return; }
   const full = /^https?:/.test(url) ? url : 'https://' + url;
   const b = $('#bPsi'); b.disabled = true; b.textContent = 'Running...';
-  $('#psiInfo').textContent = 'Lighthouse is loading the page on a simulated phone...';
+  psiMsg = 'Lighthouse is loading the page on a simulated phone...'; renderPsiInfo();
   try {
     const key = $('#psiKey').value.trim();
     const r = await fetch('https://www.googleapis.com/pagespeedonline/v5/runPagespeed?strategy=mobile&category=performance&url=' + encodeURIComponent(full) + (key ? '&key=' + encodeURIComponent(key) : ''));
@@ -454,10 +508,11 @@ async function runPsi(){
     const status = score >= 50 && lcpS <= 2.5 ? 'pass' : score >= 30 ? 'partial' : 'fail';
     const cur = S.checks.m_speed || {};
     if (!cur.status || cur.auto) S.checks.m_speed = {...cur, status, auto:true, evidence:`PageSpeed mobile ${score}/100, LCP ${S.psi.lcp}, blocking ${S.psi.tbt}, page ${S.psi.weight}`};
-    save(); renderPsiInfo(); toast('PageSpeed done');
+    psiMsg = ''; save(); renderPsiInfo(); toast('PageSpeed done');
   } catch(e) {
     const quota = /quota/i.test(e.message);
-    $('#psiInfo').innerHTML = `<span style="color:var(--bad)">${quota ? 'Google\'s shared free quota is used up. Add a free API key above (Google Cloud > APIs > PageSpeed Insights API > Credentials), or run pagespeed.web.dev and set the Mobile speed check by hand.' : 'PageSpeed failed: ' + esc(e.message) + '. Try again, or run pagespeed.web.dev and set the check by hand.'}</span>`;
+    psiMsg = `<span style="color:var(--bad)">${quota ? 'Google\'s shared free quota is used up. Add a free API key above (Google Cloud > APIs > PageSpeed Insights API > Credentials), or run pagespeed.web.dev and set the Mobile speed check by hand.' : 'PageSpeed failed: ' + esc(e.message) + '. Try again, or run pagespeed.web.dev and set the check by hand.'}</span>`;
+    renderPsiInfo();
   }
   b.disabled = false; b.textContent = 'Run PageSpeed';
 }

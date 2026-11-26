@@ -3,11 +3,18 @@
 Reusable conversion audit: automated public scan + guided manual walk-through, scored report, PDF + WhatsApp summary.
 
 ## Run an audit (20-30 min)
-1. `python3 cro-scan.py store.com` - writes `store.com-scan.json` here (public pages only, ~20 checks with evidence).
-2. Open `cro-audit.html` in Chrome. Setup: URL, brand, market, prospect/client, optional sessions / CR / AOV.
-3. Drop the scan file in. Optional: Run PageSpeed (needs a free Google API key the first time).
-4. Audit: walk the store on a phone, confirm auto answers, fill the rest. Notes on fails become report evidence.
-5. Report: Save as PDF + Copy WhatsApp summary. Save downloads the audit JSON; Open reloads it later.
+Live: https://settimith.github.io/vikst-cro-audit/
+1. Paste the store link, hit **Scan store**. Reads home, collection, one product and the policies (~20 checks with evidence) and runs mobile PageSpeed (needs a free Google API key the first time per browser).
+2. Optional: brand, market, prospect/client, sessions / CR / AOV.
+3. Audit: walk the store on a phone, confirm auto answers, fill the rest. Notes on fails become report evidence.
+4. Report: Save as PDF + Copy WhatsApp summary. Save downloads the audit JSON; Open reloads it later.
+
+Offline fallback: `python3 cro-scan.py store.com` writes `store.com-scan.json`; drop it under "Offline scan file / scanner settings".
+
+## How the scan works
+Browsers can't read other sites' HTML (CORS), so `scan.js` fetches pages through a tiny Cloudflare Worker (`worker/proxy.js`, free plan, locked to the tool's origin, public pages only). Its URL is `PROXY_DEFAULT` in `cro-audit.html` (override per browser in scanner settings).
+- Deploy/update the worker: dash.cloudflare.com > Workers & Pages > Create > Worker > name `vikst-cro-proxy` > Deploy > Edit code > paste `worker/proxy.js` > Deploy.
+- `scan.js` and `cro-scan.py` are the same scanner (same check ids and evidence). Change both together.
 
 ## How scoring works
 - Pass 1 / Partial 0.5 / Fail 0, weighted by impact (1-3). Category score out of 10; overall weights Offer, PDP, Trust, Cart x3, Browse, Mobile, Market x2, Tracking x1.
@@ -16,7 +23,7 @@ Reusable conversion audit: automated public scan + guided manual walk-through, s
 - GCC / Lebanon market adds COD, Arabic/RTL and WhatsApp checks.
 
 ## Edit the checklist
-`CHECKS` array in `cro-audit.html`: title, why, fix, VIKST build, impact, effort. `auto:1` = the scanner can fill it (key must match `C["id"]` in `cro-scan.py`).
+`CHECKS` array in `cro-audit.html`: title, why, fix, VIKST build, impact, effort. `auto:1` = the scanner can fill it (key must match `C.id` in `scan.js` and `cro-scan.py`).
 
 ## Limits
 - Scanner reads HTML, not rendered JS: headless/Hydrogen stores return fewer checks (it warns). Shopify rate-limits repeat scans (429) - wait a minute and re-run.
