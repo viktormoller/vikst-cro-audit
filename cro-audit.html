@@ -167,6 +167,58 @@ td{padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
   .cta{flex-direction:column;align-items:flex-start}
   .fields{grid-template-columns:1fr}
 }
+/* Liquid glass skin (screen only) + squircle corners */
+@media screen{
+  :root{--glass:rgba(255,255,255,.55);--glass-strong:rgba(255,255,255,.72);--glass-line:rgba(255,255,255,.75);--glass-edge:rgba(0,0,0,.06);
+    --glass-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 -1px 0 rgba(0,0,0,.03) inset,0 10px 30px -12px rgba(30,40,90,.18),0 2px 6px -2px rgba(30,40,90,.08);
+    --field:rgba(255,255,255,.62);--field-line:rgba(20,30,60,.10);--blur:blur(28px) saturate(180%)}
+  @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--glass:rgba(38,40,46,.48);--glass-strong:rgba(48,50,58,.62);--glass-line:rgba(255,255,255,.12);--glass-edge:rgba(255,255,255,.04);
+    --glass-shadow:0 1px 0 rgba(255,255,255,.12) inset,0 -1px 0 rgba(0,0,0,.25) inset,0 14px 40px -14px rgba(0,0,0,.6);--field:rgba(255,255,255,.06);--field-line:rgba(255,255,255,.10)}}
+  body{background:
+    radial-gradient(40vw 40vw at 8% 0%,color-mix(in srgb,var(--blue) 42%,transparent),transparent 70%),
+    radial-gradient(36vw 36vw at 96% 18%,color-mix(in srgb,#b45cf0 34%,transparent),transparent 70%),
+    radial-gradient(44vw 44vw at 60% 105%,color-mix(in srgb,#35c2d6 30%,transparent),transparent 70%),
+    var(--bg);background-attachment:fixed;min-height:100vh}
+  header.top{background:color-mix(in srgb,var(--glass) 70%,transparent);backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur);border-bottom:1px solid var(--glass-line)}
+  .card,.check,.report,.steps,.leak,.pk .col,.side{background:var(--glass);backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur);border:1px solid var(--glass-line);box-shadow:var(--glass-shadow)}
+  .side{border-radius:26px}
+  .card{border-radius:30px}
+  .check{border-radius:24px}
+  .report{border-radius:36px}
+  .leak,.pk .col{border-radius:24px}
+  .pk .col.rec{background:color-mix(in srgb,var(--blue-soft) 55%,var(--glass));border:1.5px solid var(--blue)}
+  .btn{background:var(--glass-strong);backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur);border:1px solid var(--glass-line);box-shadow:var(--glass-shadow);transition:transform .15s,box-shadow .15s}
+  .btn:hover{border-color:var(--glass-line);transform:translateY(-1px)}
+  .btn:active{transform:scale(.97)}
+  .btn.primary{background:linear-gradient(180deg,color-mix(in srgb,var(--blue) 82%,#fff),var(--blue) 55%,color-mix(in srgb,var(--blue) 85%,#000));border-color:color-mix(in srgb,var(--blue) 70%,#fff);
+    box-shadow:0 1px 0 rgba(255,255,255,.45) inset,0 -1px 0 rgba(0,0,0,.15) inset,0 10px 24px -10px color-mix(in srgb,var(--blue) 70%,transparent)}
+  .steps button.on{background:var(--glass-strong);color:var(--ink);box-shadow:var(--glass-shadow)}
+  .go input,label.f input,label.f select,label.f textarea,.check textarea{background:var(--field);border:1px solid var(--field-line);box-shadow:0 1px 2px rgba(0,0,0,.04) inset}
+  .go input{backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur);box-shadow:var(--glass-shadow)}
+  label.f input,label.f select,label.f textarea{border-radius:16px}
+  .seg{background:var(--field);border:1px solid var(--field-line);border-radius:16px}
+  .seg button{border-radius:12px}
+  .seg button.on{background:var(--glass-strong);box-shadow:var(--glass-shadow)}
+  .drop{border-radius:22px;border-color:color-mix(in srgb,var(--blue) 30%,var(--field-line));background:var(--field)}
+  .evidence,.why-rec,.money .box,.road .col{background:var(--field);border:1px solid var(--glass-edge)}
+  .evidence{border-radius:14px}.money .box,.road .col{border-radius:22px}.why-rec{border-radius:18px}
+  .status button{background:var(--field);border:1px solid var(--field-line);border-radius:14px}
+  .side button{border-radius:16px}
+  .side button:hover{background:var(--field)}
+  .leak .num{border-radius:16px}
+  .cta{border-radius:28px}
+  .toast{background:color-mix(in srgb,var(--ink) 82%,transparent);backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur)}
+  .tag,.st{border-radius:8px}
+  code{background:var(--field);border-color:var(--glass-line)}
+  @supports (corner-shape:squircle){
+    .card,.check,.report,.side,.leak,.pk .col,.drop,.evidence,.why-rec,.money .box,.road .col,.cta,.seg,.seg button,.status button,.side button,.leak .num,
+    label.f input,label.f select,label.f textarea,.check textarea,.tag,.st,.illus{corner-shape:squircle}
+    .card{border-radius:44px}.report{border-radius:56px}.check,.leak,.pk .col,.side{border-radius:36px}
+    .drop,.money .box,.road .col,.cta{border-radius:34px}.why-rec{border-radius:26px}
+    label.f input,label.f select,label.f textarea,.seg,.check textarea,.evidence{border-radius:22px}
+    .seg button,.status button,.side button,.leak .num{border-radius:18px}.tag,.st{border-radius:10px}
+  }
+}
 @media print{
   @page{margin:14mm}
   :root{--bg:#f4f4f2;--panel:#fff;--ink:#1a1b1c;--muted:#585858;--line:#e7e7e5}
@@ -213,7 +265,7 @@ td{padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
 <section class="view on" id="v-setup"><div class="wrap">
   <div class="eyebrow">Step 1 of 3</div>
   <h1>Which store are we auditing?</h1>
-  <p class="muted" style="margin:0">Paste the store link and hit Scan. It reads the public buying path, pre-fills ~20 checks with evidence and runs mobile PageSpeed. Then confirm the rest on a phone.</p>
+  <p class="muted" style="margin:0">Paste the store link and hit Scan. It reads the public buying path, and pre-fills ~20 checks with evidence. Then confirm the rest on a phone.</p>
   <form class="go" id="goForm"><input id="url" placeholder="yourstore.com" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="btn primary" id="bScan" type="submit"><span>Scan store</span> <i>→</i></button></form>
   <div class="setup">
     <div class="card">
@@ -251,13 +303,6 @@ td{padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
           <div class="drop" id="drop"><b>Drop the scan file here</b><div class="muted" style="font-size:13px">or click to choose <code>*-scan.json</code></div></div>
           <label class="f" style="margin-top:12px">Fetch proxy URL<input id="proxy" placeholder="https://vikst-cro-proxy.xxx.workers.dev" autocomplete="off"></label>
         </details>
-      </div>
-      <div class="card">
-        <h3>Mobile speed (Google PageSpeed)</h3>
-        <p class="muted" style="margin:6px 0 12px;font-size:13px">Runs with the scan (Lighthouse, home page, mobile, ~30s).</p>
-        <label class="f" style="margin-bottom:10px">Google API key (free, one-time)<input id="psiKey" placeholder="Paste key - stays in this browser" autocomplete="off"></label>
-        <button class="btn" id="bPsi">Run PageSpeed</button>
-        <div class="scaninfo" id="psiInfo"></div>
       </div>
       <button class="btn primary" style="justify-self:start" data-go="audit">Start the audit <i>→</i></button>
       <button class="btn sm" style="justify-self:start" id="bDemo">Load example audit</button>
@@ -339,7 +384,7 @@ const CHECKS = [
  {id:'k_bnpl',cat:'cart',i:2,e:'S',auto:1,t:'Buy now pay later shown (Tabby / Tamara / Klarna)',why:'Instalment messaging lifts conversion on higher-ticket items.',fix:'BNPL message under the price and in the cart.',build:'BNPL messaging'},
  {id:'k_discount',cat:'cart',i:1,e:'S',t:'Discount field does not send shoppers coupon hunting',why:'An empty code box makes shoppers leave to search for codes.',fix:'Auto-apply offers or tuck the code field away.',build:'Automatic discounts setup'},
  // Mobile
- {id:'m_speed',cat:'mobile',i:3,e:'L',auto:1,t:'Mobile PageSpeed 50+ and LCP under 2.5s',why:'Every extra second of load time costs conversions, most of it on mobile.',fix:'Compress hero media, remove unused apps, defer third-party scripts.',build:'Speed optimisation sprint'},
+ {id:'m_speed',cat:'mobile',i:3,e:'L',t:'Mobile PageSpeed 50+ and LCP under 2.5s',why:'Every extra second of load time costs conversions, most of it on mobile.',fix:'Compress hero media, remove unused apps, defer third-party scripts.',build:'Speed optimisation sprint'},
  {id:'m_weight',cat:'mobile',i:2,e:'M',auto:1,t:'App scripts and page weight under control',why:'Each app adds JavaScript every shopper must download.',fix:'Audit installed apps, remove unused ones, replace heavy apps with native sections.',build:'App cleanup + native rebuilds'},
  {id:'m_lazy',cat:'mobile',i:1,e:'S',auto:1,t:'Images responsive and lazy-loaded below the fold',why:'Loading every image up front slows the first screen.',fix:'Lazy-load below-the-fold images, serve sized srcsets.',build:'Image loading pass'},
  {id:'m_tap',cat:'mobile',i:2,e:'S',auto:1,t:'Readable text and comfortable tap targets, no sideways scroll',why:'Pinch-zooming and mis-taps are silent conversion killers.',fix:'16px body text, 44px tap targets, fix overflowing sections.',build:'Mobile UX polish'},
@@ -418,7 +463,7 @@ const FIELDS = ['url','name','market','platform','auditor','ctaUrl','revenue','c
 function fillSetup(){
   FIELDS.forEach(f => $('#' + f).value = S.store[f] ?? '');
   $$('#mode button').forEach(b => b.classList.toggle('on', b.dataset.v === S.store.mode));
-  updateScanCmd(); renderScanInfo(); renderPsiInfo();
+  updateScanCmd(); renderScanInfo();
 }
 function updateScanCmd(){
   const host = (S.store.url || 'yourstore.com').replace(/^https?:\/\//, '').replace(/\/.*$/, '');
@@ -437,11 +482,6 @@ function renderScanInfo(){
     + (s.meta?.platform ? ` · ${esc(s.meta.platform)}` : '')
     + (s.warnings || []).map(w => `<div class="warn">! ${esc(w)}</div>`).join('');
 }
-let psiMsg = '';
-function renderPsiInfo(){
-  const p = S.psi, el = $('#psiInfo');
-  el.innerHTML = psiMsg ? psiMsg : p ? `<b>Score ${p.score}/100</b> · LCP ${esc(p.lcp)} · TBT ${esc(p.tbt)} · ${esc(p.weight)}` : '';
-}
 
 function applyScan(d){
   S.scan = {url:d.url, scannedAt:d.scannedAt, meta:d.meta, warnings:d.warnings || [], checks:d.checks};
@@ -458,7 +498,7 @@ function applyScan(d){
   save(); fillSetup(); toast(`Scan imported: ${n} checks pre-filled`);
 }
 
-/* One-click scan: public pages via the fetch proxy + PageSpeed, in parallel */
+/* One-click scan: public pages via the fetch proxy */
 const PROXY_DEFAULT = '';
 const proxyUrl = () => { try { return localStorage.getItem('vikst-proxy') || PROXY_DEFAULT; } catch(e) { return PROXY_DEFAULT; } };
 $('#proxy').value = proxyUrl();
@@ -478,7 +518,6 @@ async function runScan(){
   const prog = $('#scanProg'); prog.hidden = false; $('#scanInfo').innerHTML = '';
   prog.innerHTML = STEPS.map(s => `<li>${s}</li>`).join('');
   const mark = step => { let past = true; $$('#scanProg li').forEach(li => { const now = li.textContent === step; if (now) past = false; li.className = now ? 'now' : past ? 'done' : ''; }); };
-  const psi = runPsi();
   try {
     const d = await vikstScan(url, proxy, mark);
     if (d.error) throw new Error(d.error);
@@ -487,38 +526,9 @@ async function runScan(){
     $('#scanInfo').innerHTML = `<span style="color:var(--bad)">Scan failed: ${esc(e.message)}. Check the link and try again.</span>`;
   }
   prog.hidden = true; b.disabled = false; lbl.textContent = 'Scan store';
-  await psi;
 }
 $('#goForm').addEventListener('submit', e => { e.preventDefault(); runScan(); });
 
-async function runPsi(){
-  const url = S.store.url; if (!url) { toast('Add the store URL first'); return; }
-  const full = /^https?:/.test(url) ? url : 'https://' + url;
-  const b = $('#bPsi'); b.disabled = true; b.textContent = 'Running...';
-  psiMsg = 'Lighthouse is loading the page on a simulated phone...'; renderPsiInfo();
-  try {
-    const key = $('#psiKey').value.trim();
-    const r = await fetch('https://www.googleapis.com/pagespeedonline/v5/runPagespeed?strategy=mobile&category=performance&url=' + encodeURIComponent(full) + (key ? '&key=' + encodeURIComponent(key) : ''));
-    const j = await r.json();
-    if (!r.ok) throw new Error(j.error?.message || r.status);
-    const L = j.lighthouseResult, a = L.audits;
-    const score = Math.round(L.categories.performance.score * 100);
-    S.psi = {score, lcp:a['largest-contentful-paint'].displayValue, tbt:a['total-blocking-time'].displayValue, weight:a['total-byte-weight'].displayValue};
-    const lcpS = a['largest-contentful-paint'].numericValue / 1000;
-    const status = score >= 50 && lcpS <= 2.5 ? 'pass' : score >= 30 ? 'partial' : 'fail';
-    const cur = S.checks.m_speed || {};
-    if (!cur.status || cur.auto) S.checks.m_speed = {...cur, status, auto:true, evidence:`PageSpeed mobile ${score}/100, LCP ${S.psi.lcp}, blocking ${S.psi.tbt}, page ${S.psi.weight}`};
-    psiMsg = ''; save(); renderPsiInfo(); toast('PageSpeed done');
-  } catch(e) {
-    const quota = /quota/i.test(e.message);
-    psiMsg = `<span style="color:var(--bad)">${quota ? 'Google\'s shared free quota is used up. Add a free API key above (Google Cloud > APIs > PageSpeed Insights API > Credentials), or run pagespeed.web.dev and set the Mobile speed check by hand.' : 'PageSpeed failed: ' + esc(e.message) + '. Try again, or run pagespeed.web.dev and set the check by hand.'}</span>`;
-    renderPsiInfo();
-  }
-  b.disabled = false; b.textContent = 'Run PageSpeed';
-}
-$('#bPsi').onclick = runPsi;
-try { $('#psiKey').value = localStorage.getItem('vikst-psi-key') || ''; } catch(e){}
-$('#psiKey').addEventListener('input', e => { try { localStorage.setItem('vikst-psi-key', e.target.value.trim()); } catch(_){} });
 
 /* Audit */
 function renderAudit(){

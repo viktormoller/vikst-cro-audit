@@ -4,7 +4,7 @@ Reusable conversion audit: automated public scan + guided manual walk-through, s
 
 ## Run an audit (20-30 min)
 Live: https://settimith.github.io/vikst-cro-audit/
-1. Paste the store link, hit **Scan store**. Reads home, collection, one product and the policies (~20 checks with evidence) and runs mobile PageSpeed (needs a free Google API key the first time per browser).
+1. Paste the store link, hit **Scan store**. Reads home, collection, one product and the policies (~20 checks with evidence).
 2. Optional: brand, market, prospect/client, sessions / CR / AOV.
 3. Audit: walk the store on a phone, confirm auto answers, fill the rest. Notes on fails become report evidence.
 4. Report: Save as PDF + Copy WhatsApp summary. Save downloads the audit JSON; Open reloads it later.
