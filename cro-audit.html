@@ -1,0 +1,676 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VIKST CRO Audit</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f4f2;--panel:#fff;--ink:#1a1b1c;--muted:#585858;--line:#e7e7e5;--blue:#3e55e6;--blue-soft:#e2e5fc;--blue-deep:#4831b0;
+--good:#1f8a4c;--good-soft:#e3f4ea;--warn:#b7791f;--warn-soft:#fdf1dc;--bad:#c2362b;--bad-soft:#fbe5e3;--na:#9a9a9a}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#111213;--panel:#1a1b1c;--ink:#f2f2f0;--muted:#a3a3a0;--line:#2c2d2f;--blue:#6b7ff0;--blue-soft:#232a52;
+--good:#4cc38a;--good-soft:#16301f;--warn:#e6b25c;--warn-soft:#33270f;--bad:#ff7a6e;--bad-soft:#3a1714}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 Inter,-apple-system,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+header.top{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;gap:16px;height:60px}
+.logo{display:flex;align-items:center;font-weight:800;letter-spacing:.06em;font-size:17px;color:var(--ink)}
+.vlogo{display:block}
+.logo span{font-weight:500;letter-spacing:0;color:var(--muted);margin-left:8px;font-size:14px}
+.steps{display:flex;gap:4px;margin-left:auto;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:4px}
+.steps button{border:0;background:none;border-radius:999px;padding:6px 14px;cursor:pointer;color:var(--muted);font-weight:500}
+.steps button.on{background:var(--ink);color:var(--panel)}
+.menu{display:flex;gap:6px}
+.btn{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:8px 14px;cursor:pointer;font-weight:500;white-space:nowrap}
+.btn:hover{border-color:var(--muted)}
+.btn.primary{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:600;display:inline-flex;align-items:center;gap:10px;padding:10px 10px 10px 18px}
+.btn.primary i{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#fff;color:var(--blue);font-style:normal;font-size:13px}
+.btn.sm{padding:5px 11px;font-size:13px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:24px}
+h1{font-size:30px;letter-spacing:-.02em;line-height:1.15;margin:0 0 6px}
+h2{font-size:20px;letter-spacing:-.01em;margin:0 0 4px}
+h3{font-size:15px;margin:0}
+.muted{color:var(--muted)}
+.eyebrow{font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+section.view{display:none;padding:28px 0 80px}
+section.view.on{display:block}
+/* Setup */
+.setup{display:grid;grid-template-columns:1.3fr 1fr;gap:20px;margin-top:22px}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:14px 16px}
+.fields .full{grid-column:1/-1}
+label.f{display:flex;flex-direction:column;gap:6px;font-size:12px;font-weight:600;color:var(--muted)}
+label.f input,label.f select,label.f textarea{padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);font-weight:400;font-size:14px}
+label.f input:focus,label.f select:focus,textarea:focus{outline:2px solid var(--blue-soft);border-color:var(--blue)}
+.seg{display:flex;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:3px}
+.seg button{flex:1;border:0;background:none;padding:7px;border-radius:9px;cursor:pointer;color:var(--muted);font-weight:500}
+.seg button.on{background:var(--panel);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.drop{border:1.5px dashed var(--line);border-radius:16px;padding:18px;text-align:center;cursor:pointer;transition:.15s}
+.drop.over,.drop:hover{border-color:var(--blue);background:var(--blue-soft)}
+code{font:12.5px ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--bg);border:1px solid var(--line);padding:2px 6px;border-radius:6px}
+.scaninfo{margin-top:12px;font-size:13px}
+.scaninfo .warn{color:var(--warn);margin-top:4px}
+.note{font-size:12.5px;color:var(--muted);margin-top:10px}
+/* Audit */
+.audit{display:grid;grid-template-columns:250px 1fr;gap:20px;margin-top:22px;align-items:start}
+.side{position:sticky;top:80px;padding:10px}
+.side button{display:flex;width:100%;align-items:center;gap:10px;border:0;background:none;padding:9px 10px;border-radius:12px;cursor:pointer;text-align:left}
+.side button:hover{background:var(--bg)}
+.side button.on{background:var(--blue-soft)}
+.side .nm{flex:1;font-weight:500}
+.side .ct{font-size:11.5px;color:var(--muted)}
+.pill{min-width:36px;text-align:center;font-weight:700;font-size:12.5px;border-radius:999px;padding:2px 8px;background:var(--bg);font-variant-numeric:tabular-nums}
+.pill.g{background:var(--good-soft);color:var(--good)}.pill.w{background:var(--warn-soft);color:var(--warn)}.pill.b{background:var(--bad-soft);color:var(--bad)}
+.progress{height:6px;background:var(--bg);border-radius:9px;overflow:hidden;margin:6px 10px 12px}
+.progress i{display:block;height:100%;background:var(--blue);transition:width .3s}
+.cathead{display:flex;align-items:end;justify-content:space-between;gap:12px;margin-bottom:14px}
+.check{border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin-bottom:10px;background:var(--panel)}
+.check .row{display:flex;gap:16px;align-items:flex-start}
+.check .txt{flex:1;min-width:0}
+.check h3{font-weight:600}
+.check .why{color:var(--muted);font-size:13px;margin-top:3px}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.tag{font-size:11px;font-weight:600;border-radius:6px;padding:2px 7px;background:var(--bg);color:var(--muted)}
+.tag.hi{background:var(--bad-soft);color:var(--bad)}.tag.auto{background:var(--blue-soft);color:var(--blue)}
+.status{display:flex;gap:4px;flex-shrink:0}
+.status button{border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:6px 10px;cursor:pointer;font-size:12.5px;font-weight:600;color:var(--muted)}
+.status button.on[data-v="pass"]{background:var(--good);border-color:var(--good);color:#fff}
+.status button.on[data-v="partial"]{background:var(--warn);border-color:var(--warn);color:#fff}
+.status button.on[data-v="fail"]{background:var(--bad);border-color:var(--bad);color:#fff}
+.status button.on[data-v="na"]{background:var(--na);border-color:var(--na);color:#fff}
+.evidence{margin-top:10px;font-size:12.5px;background:var(--bg);border-radius:10px;padding:8px 10px;color:var(--muted)}
+.evidence b{color:var(--ink);font-weight:600}
+.check textarea{width:100%;margin-top:10px;border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--bg);resize:vertical;min-height:38px;font-size:13px}
+.navrow{display:flex;justify-content:space-between;margin-top:16px}
+/* Report */
+.rbar{display:flex;gap:8px;justify-content:flex-end;margin-bottom:16px;flex-wrap:wrap}
+.report{background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:44px;max-width:900px;margin:0 auto}
+.rhead{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;border-bottom:1px solid var(--line);padding-bottom:22px}
+.rhead .logo{font-size:15px}
+.hero{display:grid;grid-template-columns:200px 1fr;gap:36px;align-items:center;padding:30px 0}
+.dial{position:relative;width:200px;height:200px}
+.dial svg{transform:rotate(-90deg)}
+.dial .n{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.dial .n b{font-size:52px;letter-spacing:-.03em;line-height:1}
+.dial .n span{color:var(--muted);font-size:13px}
+.verdict{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;border-radius:999px;margin-bottom:10px}
+.bars{display:grid;grid-template-columns:1fr 1fr;gap:10px 28px;margin-top:18px}
+.bar{display:grid;grid-template-columns:130px 1fr 34px;gap:10px;align-items:center;font-size:13px}
+.bar .t{height:8px;background:var(--bg);border-radius:9px;overflow:hidden}
+.bar .t i{display:block;height:100%;border-radius:9px}
+.bar b{text-align:right;font-variant-numeric:tabular-nums}
+.rsec{padding:28px 0;border-top:1px solid var(--line)}
+.leaks{display:grid;gap:12px;margin-top:16px}
+.leak{display:grid;grid-template-columns:44px 1fr;gap:14px;border:1px solid var(--line);border-radius:18px;padding:18px}
+.leak .num{width:44px;height:44px;border-radius:12px;background:var(--ink);color:var(--panel);display:grid;place-items:center;font-weight:800}
+.leak .move{margin-top:10px;display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:13px}
+.leak .move dt{font-weight:600;color:var(--muted);font-size:11px;letter-spacing:.06em;text-transform:uppercase;padding-top:2px}
+.leak .move dd{margin:0}
+.money{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.money .box{background:var(--bg);border-radius:16px;padding:18px}
+.money .big{font-size:28px;font-weight:800;letter-spacing:-.02em;margin:4px 0}
+.formula{font:12.5px ui-monospace,Menlo,monospace;color:var(--muted);margin-top:6px}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:14px}
+th{text-align:left;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600;padding:8px 8px;border-bottom:1px solid var(--line)}
+td{padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.st{display:inline-block;width:62px;text-align:center;font-size:11px;font-weight:700;border-radius:6px;padding:2px 0}
+.st.fail{background:var(--bad-soft);color:var(--bad)}.st.partial{background:var(--warn-soft);color:var(--warn)}.st.pass{background:var(--good-soft);color:var(--good)}
+.road{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
+.road .col{background:var(--bg);border-radius:16px;padding:16px}
+.road ul{margin:10px 0 0;padding-left:18px;font-size:13px}
+.road li{margin-bottom:6px}
+.pk{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
+.pk .col{border:1px solid var(--line);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:6px;position:relative}
+.pk .col.rec{border:2px solid var(--blue);background:color-mix(in srgb,var(--blue-soft) 45%,var(--panel))}
+.pk .badge{position:absolute;top:-11px;left:18px;background:var(--blue);color:#fff;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:3px 10px}
+.pk .time{font-size:12px;font-weight:600;color:var(--muted)}
+.pk h3{font-size:18px}
+.pk .fits{font-size:13px;color:var(--muted)}
+.pk .covers{font-size:13px;font-weight:600;color:var(--blue);margin-top:4px}
+.pk ul{margin:6px 0 0;padding-left:18px;font-size:13px}.pk li{margin-bottom:5px}
+.why-rec{background:var(--bg);border-radius:14px;padding:12px 16px;font-size:13px;margin-top:12px}
+.wins{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.wins span{font-size:12px;background:var(--good-soft);color:var(--good);border-radius:999px;padding:4px 10px;font-weight:500}
+.cta{background:var(--ink);color:var(--panel);border-radius:20px;padding:28px;display:flex;justify-content:space-between;align-items:center;gap:20px;margin-top:8px}
+.cta .muted{color:color-mix(in srgb,var(--panel) 65%,transparent)}
+.cta a{background:var(--blue);color:#fff;text-decoration:none;font-weight:600;border-radius:999px;padding:12px 20px;white-space:nowrap}
+.illus{background:var(--warn-soft);color:var(--warn);font-size:12px;font-weight:600;border-radius:10px;padding:8px 12px;margin-bottom:18px;text-align:center}
+.empty{text-align:center;padding:60px 20px}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--ink);color:var(--panel);padding:10px 18px;border-radius:999px;font-weight:500;transition:.25s;z-index:50}
+.toast.on{transform:translateX(-50%)}
+@media screen and (max-width:860px){
+  header.top .wrap{height:auto;flex-wrap:wrap;padding-top:10px;padding-bottom:10px}
+  .steps{margin-left:0;order:3;width:100%}.steps button{flex:1}
+  .menu{margin-left:auto}
+  .setup,.audit,.hero,.money,.road,.bars,.pk{grid-template-columns:1fr}
+  .side{position:static}
+  .check .row{flex-direction:column}
+  .report{padding:22px;border-radius:18px}
+  .dial{margin:0 auto}
+  .cta{flex-direction:column;align-items:flex-start}
+  .fields{grid-template-columns:1fr}
+}
+@media print{
+  @page{margin:14mm}
+  :root{--bg:#f4f4f2;--panel:#fff;--ink:#1a1b1c;--muted:#585858;--line:#e7e7e5}
+  body{background:#fff}
+  header.top,.rbar,section.view:not(#v-report),.toast{display:none!important}
+  #v-report{display:block!important;padding:0}
+  .report{border:0;padding:0;max-width:none}
+  .leak,.road .col,.money .box,tr,.cta,.pk{break-inside:avoid}
+  .rsec{break-inside:auto}
+  h2,.eyebrow{break-after:avoid}
+  .hero{grid-template-columns:170px 1fr;gap:28px}.dial{transform:scale(.85);transform-origin:left center}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="vikst-logo" viewBox="0 0 136.788 32.32"><g transform="translate(364 -1462.4)">
+    <g transform="translate(-363.995 1469.848)">
+      <path d="M-2598.321,6538.484a13.264,13.264,0,0,1-.4,3.505,4.987,4.987,0,0,1-1.815,2.693,7.959,7.959,0,0,1-3.484,1.335,32.558,32.558,0,0,1-5.3.355h-6.57a39.828,39.828,0,0,1-4.978-.262,8.493,8.493,0,0,1-3.62-1.21,5.406,5.406,0,0,1-2.143-2.906,11.875,11.875,0,0,1-.523-2.983h5.125a6.37,6.37,0,0,0,.213,1.271,1.343,1.343,0,0,0,.578.851,3.988,3.988,0,0,0,1.728.4c.97.061,2.187.087,3.62.087h6.428a36.622,36.622,0,0,0,3.838-.153,3.825,3.825,0,0,0,1.635-.43.886.886,0,0,0,.387-.578,8.987,8.987,0,0,0,.169-1.979,6.9,6.9,0,0,0-.153-1.646.431.431,0,0,0-.262-.3,4.869,4.869,0,0,0-1.679-.322c-.954-.07-2.23-.114-3.887-.141l-7.8-.115a31.333,31.333,0,0,1-4.836-.371,7.425,7.425,0,0,1-3.162-1.194,4.373,4.373,0,0,1-1.646-2.442,12.175,12.175,0,0,1-.343-3.119,11.2,11.2,0,0,1,.479-3.429,4.674,4.674,0,0,1,2.006-2.5,9.143,9.143,0,0,1,3.549-1.119,41.307,41.307,0,0,1,5.311-.283h6.008c1.946,0,3.587.06,4.885.186a8.517,8.517,0,0,1,3.528,1,4.814,4.814,0,0,1,2.131,2.693,10.864,10.864,0,0,1,.518,2.966h-5.125a5.043,5.043,0,0,0-.229-1.167.978.978,0,0,0-.523-.626,4.964,4.964,0,0,0-1.761-.279c-.949-.021-2.1-.027-3.429-.027h-5.867c-1.636,0-2.96.033-3.942.1a5.486,5.486,0,0,0-1.854.343.661.661,0,0,0-.393.409,5.678,5.678,0,0,0-.2,1.733,4.731,4.731,0,0,0,.142,1.511.433.433,0,0,0,.245.3,4.106,4.106,0,0,0,1.5.343c.834.087,2.023.141,3.528.158l8.364.115a33.53,33.53,0,0,1,4.9.359,7.088,7.088,0,0,1,3.168,1.211,4.4,4.4,0,0,1,1.6,2.481l.016.071a13.68,13.68,0,0,1,.305,3.107Z" transform="translate(2704.364 -6521.5)" fill="currentColor"/>
+      <path d="M-3585.446,6529.9c-.213.092-.431.185-.654.272l.147-.272Z" transform="translate(3610.984 -6529.443)" fill="currentColor"/>
+      <path d="M-4013.794,6534.031l-10.757,20.025h-5.033l-9.994-18.537-2.922-5.419a45.766,45.766,0,0,0,6.254.786l1.008,1.918,1.625,3.086,1.008,1.919,5.54,10.533,6.205-11.8c.828-.2,1.635-.425,2.426-.676q.94-.294,1.849-.638C-4015.621,6534.871-4014.695,6534.467-4013.794,6534.031Z" transform="translate(4042.5 -6529.631)" fill="currentColor"/>
+      <rect width="5.114" height="23.968" transform="translate(34.73 0.458)" fill="currentColor"/>
+      <path d="M-1996.039,6529.9v4.656h-10.779v19.306h-5.108v-19.306H-2022.7V6529.9Z" transform="translate(2132.822 -6529.443)" fill="currentColor"/>
+      <path d="M-3183.472,6541.661l17.436,12.2h-8.254l-14.366-9.874h-.234v9.874H-3194V6529.9h5.109v9.426h.224l13.936-9.426h8.282Z" transform="translate(3240.261 -6529.443)" fill="currentColor"/>
+    </g>
+    <path d="M-4006.038,6388.171a28.211,28.211,0,0,1-5.932,5,31.426,31.426,0,0,1-5.774,2.852q-.907.343-1.849.637a43.367,43.367,0,0,1-10.413,1.849c-1.107.065-2.181.1-3.206.1h-.5a56.05,56.05,0,0,1-5.964-.371l-2.923-5.419a45.848,45.848,0,0,0,6.253.785,49.3,49.3,0,0,0,6.167.005,37.043,37.043,0,0,0,10.773-2.2,24.452,24.452,0,0,0,9.71-6.509l3.653,3.276Z" transform="translate(3678.6 -4922.5)" fill="currentColor"/>
+  </g></symbol></svg>
+<header class="top"><div class="wrap">
+  <div class="logo"><svg class="vlogo" style="height:20px;width:auto" viewBox="0 0 136.788 32.32" role="img" aria-label="VIKST"><use href="#vikst-logo"/></svg><span>CRO Audit</span></div>
+  <nav class="steps" id="steps">
+    <button data-v="setup" class="on">1 · Setup</button>
+    <button data-v="audit">2 · Audit</button>
+    <button data-v="report">3 · Report</button>
+  </nav>
+  <div class="menu">
+    <button class="btn sm" id="bSave" title="Download this audit as a file">Save</button>
+    <button class="btn sm" id="bOpen" title="Open a saved audit or a scan file">Open</button>
+    <button class="btn sm" id="bNew">New</button>
+  </div>
+</div></header>
+<input type="file" id="file" accept=".json,application/json" hidden>
+
+<!-- 1. SETUP -->
+<section class="view on" id="v-setup"><div class="wrap">
+  <div class="eyebrow">Step 1 of 3</div>
+  <h1>Which store are we auditing?</h1>
+  <p class="muted" style="margin:0">Run the scanner first to pre-fill ~20 checks with evidence, then confirm the rest by walking the buying path on a phone.</p>
+  <div class="setup">
+    <div class="card">
+      <div class="fields">
+        <label class="f full">Store URL<input id="url" placeholder="yourstore.com" inputmode="url"></label>
+        <label class="f">Brand name<input id="name" placeholder="Brand"></label>
+        <label class="f">Main market<select id="market">
+          <option value="gcc">GCC (UAE, KSA, Kuwait, Qatar...)</option><option value="lb">Lebanon</option>
+          <option value="global">Global</option><option value="us">United States</option><option value="uk">United Kingdom</option><option value="eu">European Union</option>
+        </select></label>
+        <div class="full"><div class="eyebrow" style="margin-bottom:6px">Audit for</div>
+          <div class="seg" id="mode"><button data-v="prospect" class="on">Prospect (free audit)</button><button data-v="client">Client</button></div></div>
+        <label class="f">Platform<select id="platform">
+          <option>Shopify</option><option>Salla</option><option>Zid</option><option>WooCommerce</option><option>Wix</option><option>Magento</option><option>BigCommerce</option><option>Squarespace</option><option>Other</option>
+        </select></label>
+        <label class="f">Prepared by<input id="auditor" placeholder="Thomas"></label>
+        <label class="f">Call-to-action link<input id="ctaUrl" placeholder="https://vikst.com/book"></label>
+      </div>
+      <div class="eyebrow" style="margin:22px 0 8px">Store numbers (optional, makes the money section real)</div>
+      <div class="fields">
+        <label class="f">Monthly revenue<input id="revenue" type="number" min="0" placeholder="50000"></label>
+        <label class="f">Currency<select id="cur"><option>USD</option><option>AED</option><option>SAR</option><option>EUR</option><option>GBP</option><option>KWD</option><option>QAR</option></select></label>
+        <label class="f">Monthly sessions<input id="sessions" type="number" min="0" placeholder="40000"></label>
+        <label class="f">Conversion rate %<input id="cr" type="number" min="0" step="0.01" placeholder="1.4"></label>
+        <label class="f">Average order value<input id="aov" type="number" min="0" placeholder="85"></label>
+      </div>
+    </div>
+    <div style="display:grid;gap:20px;align-content:start">
+      <div class="card">
+        <h3>Automated scan</h3>
+        <p class="muted" style="margin:6px 0 12px;font-size:13px">In Terminal, from this folder:</p>
+        <code id="scanCmd">python3 cro-scan.py yourstore.com</code>
+        <div class="drop" id="drop" style="margin-top:14px"><b>Drop the scan file here</b><div class="muted" style="font-size:13px">or click to choose <code>*-scan.json</code></div></div>
+        <div class="scaninfo" id="scanInfo"></div>
+      </div>
+      <div class="card">
+        <h3>Mobile speed (Google PageSpeed)</h3>
+        <p class="muted" style="margin:6px 0 12px;font-size:13px">Runs Lighthouse on the home page, mobile. Takes ~30s.</p>
+        <label class="f" style="margin-bottom:10px">Google API key (free, one-time)<input id="psiKey" placeholder="Paste key - stays in this browser" autocomplete="off"></label>
+        <button class="btn" id="bPsi">Run PageSpeed</button>
+        <div class="scaninfo" id="psiInfo"></div>
+      </div>
+      <button class="btn primary" style="justify-self:start" data-go="audit">Start the audit <i>→</i></button>
+      <button class="btn sm" style="justify-self:start" id="bDemo">Load example audit</button>
+    </div>
+  </div>
+</div></section>
+
+<!-- 2. AUDIT -->
+<section class="view" id="v-audit"><div class="wrap">
+  <div class="eyebrow">Step 2 of 3</div>
+  <h1>Walk the buying path</h1>
+  <p class="muted" style="margin:0">Do it on a phone. <b>Auto</b> answers came from the scan; confirm or override them. A note on a failed check becomes the evidence in the report.</p>
+  <div class="audit">
+    <div class="card side" id="side"></div>
+    <div id="checks"></div>
+  </div>
+</div></section>
+
+<!-- 3. REPORT -->
+<section class="view" id="v-report"><div class="wrap">
+  <div class="rbar">
+    <button class="btn" id="bWa">Copy WhatsApp summary</button>
+    <button class="btn primary" id="bPrint">Save as PDF <i>↓</i></button>
+  </div>
+  <div id="report"></div>
+</div></section>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ------------------------------------------------------------------ */
+/* Check library. impact 1-3, effort S/M/L, auto = filled by cro-scan */
+/* ------------------------------------------------------------------ */
+const CATS = [
+  {id:'entry', name:'Clear offer', stop:'Entry page', w:3},
+  {id:'pdp', name:'Product page', stop:'Product page', w:3},
+  {id:'trust', name:'Trust & proof', stop:'Whole path', w:3},
+  {id:'cart', name:'Cart & checkout', stop:'Cart', w:3},
+  {id:'browse', name:'Browse & search', stop:'Collections', w:2},
+  {id:'mobile', name:'Mobile & speed', stop:'Whole path', w:2},
+  {id:'market', name:'Local market', stop:'Whole path', w:2},
+  {id:'tracking', name:'Tracking & retention', stop:'Behind the scenes', w:1},
+];
+const GCC = ['gcc','lb'];
+const CHECKS = [
+ // Entry
+ {id:'e_hero',cat:'entry',i:3,e:'S',auto:1,t:'Hero states a specific customer outcome',why:'If the first screen only shows a product photo and a brand line, paid traffic bounces before scrolling.',fix:'Rewrite the hero around one outcome, one proof point and one CTA.',build:'Offer-led hero section with proof strip'},
+ {id:'e_cta',cat:'entry',i:3,e:'S',t:'One clear primary CTA above the fold on mobile',why:'Competing buttons or no button on the first mobile screen slows the first click.',fix:'One high-contrast CTA to the best-selling collection, visible without scrolling.',build:'Hero CTA + sticky mobile shop bar'},
+ {id:'e_usp',cat:'entry',i:2,e:'S',auto:1,t:'Value points visible near the top (shipping, returns, quality)',why:'Shoppers decide in seconds whether buying here is low risk.',fix:'Add a USP strip under the hero: delivery promise, returns, payment options.',build:'Icon USP strip'},
+ {id:'e_announce',cat:'entry',i:2,e:'S',auto:1,t:'Announcement bar carries a live offer or free-shipping threshold',why:'The most-seen pixel strip on the site is wasted if it is empty or generic.',fix:'Rotate the threshold offer and one urgency message.',build:'Custom rotating announcement bar'},
+ {id:'e_best',cat:'entry',i:2,e:'S',t:'Bestsellers reachable within one scroll',why:'Most visitors never reach the 4th section of a home page.',fix:'Move a bestsellers carousel directly under the hero.',build:'Bestsellers carousel with quick add'},
+ {id:'e_popup',cat:'entry',i:1,e:'S',t:'Popup is delayed and offers clear value',why:'An instant full-screen popup on mobile is the fastest way to lose a paid visitor.',fix:'Delay to 10s or exit intent, lead with the offer, easy close.',build:'Klaviyo popup setup'},
+ // Browse
+ {id:'c_nav',cat:'browse',i:2,e:'M',t:'Menu mirrors how shoppers shop (7 items max, clear labels)',why:'Vague or deep menus push shoppers back to search or out of the store.',fix:'Restructure navigation by need/category, surface bestsellers and offers.',build:'Mega menu with featured products'},
+ {id:'c_search',cat:'browse',i:2,e:'M',auto:1,t:'Search is visible and predictive',why:'Searchers convert 2-3x higher than browsers; hiding search hides your best traffic.',fix:'Visible search icon, predictive results with images and prices.',build:'Predictive search drawer'},
+ {id:'c_filters',cat:'browse',i:2,e:'M',auto:1,t:'Collections have filters and sorting',why:'Without filters, larger catalogues feel endless on mobile.',fix:'Enable Search & Discovery filters (size, price, type) with a sticky filter button.',build:'Mobile filter drawer'},
+ {id:'c_cards',cat:'browse',i:2,e:'M',t:'Product cards show price, rating, badges and quick add',why:'Every extra tap to learn the basics loses shoppers.',fix:'Add rating stars, sale/bestseller badges and quick add to cards.',build:'Upgraded product card'},
+ // PDP
+ {id:'p_images',cat:'pdp',i:3,e:'M',auto:1,t:'5+ images including in-use and scale shots',why:'Shoppers cannot touch the product; images do the selling.',fix:'Add lifestyle, detail, scale and video shots; first image clean on white.',build:'Gallery with video + zoom'},
+ {id:'p_price',cat:'pdp',i:3,e:'S',t:'Price, savings and variants clear above the fold',why:'Hidden price or confusing variant pickers stall the decision.',fix:'Price + savings next to the title, visual swatches, ATC on the first screen.',build:'Buy box redesign'},
+ {id:'p_benefits',cat:'pdp',i:2,e:'S',t:'Benefit-led, scannable description that answers objections',why:'A wall of text is skipped; unanswered questions become abandoned sessions.',fix:'3-5 benefit bullets under the price, details in tabs, an FAQ block.',build:'Benefit bullets + FAQ accordion'},
+ {id:'p_delivery',cat:'pdp',i:3,e:'S',auto:1,t:'Delivery time and cost stated next to Add to cart',why:'Not knowing when it arrives is a top reason to leave a product page.',fix:'"Order today, get it by Thursday" line under ATC, by country.',build:'Dynamic delivery-date estimator'},
+ {id:'p_sticky',cat:'pdp',i:2,e:'S',t:'Sticky Add to cart on mobile',why:'Once the shopper scrolls into the description, the buy button is gone.',fix:'Sticky ATC bar with price and variant once the main button leaves view.',build:'Sticky ATC bar'},
+ {id:'p_upsell',cat:'pdp',i:2,e:'M',auto:1,t:'Bundles, frequently bought together or recommendations',why:'This is the cheapest AOV lever you have.',fix:'Add a bundle or "complete the look" block above the fold-out tabs.',build:'Bundle builder / FBT widget'},
+ {id:'p_size',cat:'pdp',i:2,e:'S',auto:1,t:'Size guide, materials or ingredients where relevant',why:'Fit and composition doubts drive both abandonment and returns.',fix:'Size guide popup and a materials/ingredients tab.',build:'Size guide dialog'},
+ // Trust
+ {id:'t_reviews',cat:'trust',i:3,e:'M',auto:1,t:'Reviews with star rating near the product title',why:'Products with visible reviews convert noticeably better than those without.',fix:'Install/configure a reviews app, stars under the title, photo reviews below.',build:'Reviews cards (Loox / Judge.me) styled to brand'},
+ {id:'t_ugc',cat:'trust',i:2,e:'M',t:'UGC, customer photos or press logos',why:'Real people using the product closes the gap between ad and store.',fix:'UGC video strip on home + PDP, press/influencer logos.',build:'Shoppable UGC video carousel'},
+ {id:'t_returns',cat:'trust',i:3,e:'S',auto:1,t:'Returns policy published and summarised near ATC',why:'Risk reversal matters most at the moment of adding to cart.',fix:'One-line returns promise under ATC linking to the policy.',build:'Trust row under ATC'},
+ {id:'t_contact',cat:'trust',i:2,e:'S',auto:1,t:'Support is one tap away (WhatsApp / chat)',why:'Unanswered pre-sale questions turn into lost orders.',fix:'Floating WhatsApp or chat button with business hours.',build:'WhatsApp support button'},
+ {id:'t_payment',cat:'trust',i:2,e:'S',auto:1,t:'Payment icons and secure checkout reassurance',why:'Familiar payment logos signal a legitimate store.',fix:'Payment icons under ATC and in the cart.',build:'Payment trust badges'},
+ {id:'t_guarantee',cat:'trust',i:1,e:'S',t:'Guarantee or risk reversal',why:'A clear guarantee lowers the cost of trying a new brand.',fix:'Add a satisfaction guarantee badge and line.',build:'Guarantee badge'},
+ // Cart
+ {id:'k_drawer',cat:'cart',i:3,e:'M',auto:1,t:'Cart drawer with free-shipping progress bar',why:'A progress bar nudges shoppers to add one more item instead of leaving.',fix:'Slide-out cart with threshold bar, line edits and checkout button.',build:'Custom cart drawer with progress bar'},
+ {id:'k_cost',cat:'cart',i:3,e:'S',t:'Shipping cost visible before checkout',why:'Surprise costs at checkout are the #1 abandonment reason.',fix:'Show delivery cost or "free over X" in the cart.',build:'Cart shipping estimator'},
+ {id:'k_upsell',cat:'cart',i:2,e:'M',t:'Cart upsell or add-ons',why:'Shoppers in the cart are the most willing to add a small item.',fix:'One-tap add-on carousel in the cart drawer.',build:'Cart upsell widget'},
+ {id:'k_express',cat:'cart',i:2,e:'S',auto:1,t:'Express checkout (Shop Pay / Apple Pay)',why:'Every form field removed lifts mobile completion.',fix:'Enable dynamic checkout buttons on PDP and cart.',build:'Express checkout placement'},
+ {id:'k_bnpl',cat:'cart',i:2,e:'S',auto:1,t:'Buy now pay later shown (Tabby / Tamara / Klarna)',why:'Instalment messaging lifts conversion on higher-ticket items.',fix:'BNPL message under the price and in the cart.',build:'BNPL messaging'},
+ {id:'k_discount',cat:'cart',i:1,e:'S',t:'Discount field does not send shoppers coupon hunting',why:'An empty code box makes shoppers leave to search for codes.',fix:'Auto-apply offers or tuck the code field away.',build:'Automatic discounts setup'},
+ // Mobile
+ {id:'m_speed',cat:'mobile',i:3,e:'L',auto:1,t:'Mobile PageSpeed 50+ and LCP under 2.5s',why:'Every extra second of load time costs conversions, most of it on mobile.',fix:'Compress hero media, remove unused apps, defer third-party scripts.',build:'Speed optimisation sprint'},
+ {id:'m_weight',cat:'mobile',i:2,e:'M',auto:1,t:'App scripts and page weight under control',why:'Each app adds JavaScript every shopper must download.',fix:'Audit installed apps, remove unused ones, replace heavy apps with native sections.',build:'App cleanup + native rebuilds'},
+ {id:'m_lazy',cat:'mobile',i:1,e:'S',auto:1,t:'Images responsive and lazy-loaded below the fold',why:'Loading every image up front slows the first screen.',fix:'Lazy-load below-the-fold images, serve sized srcsets.',build:'Image loading pass'},
+ {id:'m_tap',cat:'mobile',i:2,e:'S',auto:1,t:'Readable text and comfortable tap targets, no sideways scroll',why:'Pinch-zooming and mis-taps are silent conversion killers.',fix:'16px body text, 44px tap targets, fix overflowing sections.',build:'Mobile UX polish'},
+ // Market
+ {id:'l_currency',cat:'market',i:3,e:'S',auto:1,t:'Prices in the shopper’s local currency',why:'Converting currencies in their head makes shoppers hesitate.',fix:'Enable Shopify Markets with local currency per country.',build:'Markets + currency setup'},
+ {id:'l_cod',cat:'market',i:3,e:'S',auto:1,m:GCC,t:'Cash on delivery offered and communicated',why:'In the region a large share of first orders are COD; hiding it costs orders.',fix:'Enable COD and say so on PDP and cart.',build:'COD messaging + fee logic'},
+ {id:'l_lang',cat:'market',i:2,e:'L',auto:1,m:GCC,t:'Arabic version with proper right-to-left layout',why:'Arabic-first shoppers trust and convert better in their own language.',fix:'Translate front-facing copy and fix RTL layout.',build:'Arabic + RTL build'},
+ {id:'l_whatsapp',cat:'market',i:2,e:'S',auto:1,m:GCC,t:'WhatsApp ordering or support',why:'WhatsApp is the default support channel in the region.',fix:'WhatsApp button on PDP and cart with prefilled message.',build:'WhatsApp order button'},
+ {id:'l_delivery',cat:'market',i:2,e:'S',t:'Delivery times per country or city stated',why:'"2-4 days" means nothing without saying where.',fix:'Delivery table by country/city on PDP and shipping page.',build:'Delivery-time table'},
+ // Tracking
+ {id:'x_pixels',cat:'tracking',i:2,e:'S',auto:1,t:'GA4 and Meta (plus TikTok/Snap if used) tracking correctly',why:'Broken tracking means ad platforms optimise on bad data.',fix:'Verify pixels via Shopify customer events, test purchase events.',build:'Tracking audit + setup'},
+ {id:'x_behaviour',cat:'tracking',i:1,e:'S',auto:1,t:'Behaviour analytics installed (Clarity / Hotjar)',why:'Without recordings and heatmaps, fixes are guesses.',fix:'Install Microsoft Clarity (free).',build:'Clarity setup + insights review'},
+ {id:'x_email',cat:'tracking',i:2,e:'M',auto:1,t:'Email/SMS capture with a welcome flow',why:'Most first-time visitors are not ready to buy; capture them for later.',fix:'Signup offer + welcome flow in Klaviyo.',build:'Klaviyo welcome + browse flows'},
+ {id:'x_abandon',cat:'tracking',i:2,e:'S',t:'Abandoned cart and checkout flows live',why:'Recovers revenue that is already one step from closed.',fix:'3-step abandoned checkout flow with WhatsApp/SMS where allowed.',build:'Abandonment flows'},
+];
+const VAL = {pass:1, partial:.5, fail:0};
+const EFF = {S:1, M:1.3, L:1.7};
+const EFFLBL = {S:'Quick win', M:'Medium build', L:'Bigger project'};
+
+/* ---------------------------- state ---------------------------- */
+const KEY = 'vikst-cro-audit-v1';
+const blank = () => ({store:{url:'',name:'',market:'gcc',platform:'Shopify',mode:'prospect',auditor:'',ctaUrl:'',revenue:'',cur:'USD',sessions:'',cr:'',aov:''}, checks:{}, scan:null, psi:null, demo:false, date:new Date().toISOString().slice(0,10)});
+let S = blank(), cat = 'entry', view = 'setup';
+try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && s.store) S = Object.assign(blank(), s); } catch(e){}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e){} };
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const toast = m => { const t = $('#toast'); t.textContent = m; t.classList.add('on'); clearTimeout(t._t); t._t = setTimeout(() => t.classList.remove('on'), 2200); };
+
+const active = () => CHECKS.filter(c => !c.m || c.m.includes(S.store.market));
+const st = id => (S.checks[id] || {}).status;
+
+/* --------------------------- scoring --------------------------- */
+function catScore(cid){
+  let w = 0, v = 0;
+  active().filter(c => c.cat === cid).forEach(c => { const s = st(c.id); if (s in VAL) { w += c.i; v += c.i * VAL[s]; } });
+  return w ? 10 * v / w : null;
+}
+function overall(){
+  let w = 0, v = 0;
+  CATS.forEach(c => { const s = catScore(c.id); if (s !== null) { w += c.w; v += c.w * s; } });
+  return w ? v / w : null;
+}
+function leaks(){
+  const cw = Object.fromEntries(CATS.map(c => [c.id, c.w]));
+  return active().filter(c => ['fail','partial'].includes(st(c.id)))
+    .map(c => ({...c, status: st(c.id), p: c.i * (1 - VAL[st(c.id)]) * cw[c.cat] / EFF[c.e]}))
+    .sort((a, b) => b.p - a.p);
+}
+const band = s => s === null ? null : s < 5 ? {k:'low', lbl:'Revenue is leaking badly', lo:.10, hi:.20, c:'var(--bad)', bg:'var(--bad-soft)'}
+  : s < 7 ? {k:'mid', lbl:'Revenue is leaking', lo:.05, hi:.12, c:'var(--warn)', bg:'var(--warn-soft)'}
+  : s < 8.5 ? {k:'ok', lbl:'Solid, with gaps', lo:.02, hi:.06, c:'var(--good)', bg:'var(--good-soft)'}
+  : {k:'top', lbl:'Well optimised', lo:.01, hi:.03, c:'var(--good)', bg:'var(--good-soft)'};
+const cls = s => s === null ? '' : s < 5 ? 'b' : s < 7 ? 'w' : 'g';
+const colr = s => s < 5 ? 'var(--bad)' : s < 7 ? 'var(--warn)' : 'var(--good)';
+const fmt = (n, cur) => { try { return new Intl.NumberFormat('en', {style:'currency', currency:cur || 'USD', maximumFractionDigits:0}).format(n); } catch(e) { return Math.round(n).toLocaleString('en') + ' ' + cur; } };
+function revenue(){
+  const s = S.store, r = +s.revenue, ses = +s.sessions, cr = +s.cr, aov = +s.aov;
+  if (r > 0) return {r, derived:false};
+  if (ses > 0 && cr > 0 && aov > 0) return {r: ses * cr / 100 * aov, derived:true};
+  return null;
+}
+
+/* ---------------------------- views ---------------------------- */
+function go(v){
+  view = v;
+  $$('section.view').forEach(s => s.classList.toggle('on', s.id === 'v-' + v));
+  $$('#steps button').forEach(b => b.classList.toggle('on', b.dataset.v === v));
+  if (v === 'audit') renderAudit();
+  if (v === 'report') renderReport();
+  window.scrollTo({top:0});
+}
+
+/* Setup */
+const FIELDS = ['url','name','market','platform','auditor','ctaUrl','revenue','cur','sessions','cr','aov'];
+function fillSetup(){
+  FIELDS.forEach(f => $('#' + f).value = S.store[f] ?? '');
+  $$('#mode button').forEach(b => b.classList.toggle('on', b.dataset.v === S.store.mode));
+  updateScanCmd(); renderScanInfo(); renderPsiInfo();
+}
+function updateScanCmd(){
+  const host = (S.store.url || 'yourstore.com').replace(/^https?:\/\//, '').replace(/\/.*$/, '');
+  $('#scanCmd').textContent = 'python3 cro-scan.py ' + host;
+}
+FIELDS.forEach(f => $('#' + f).addEventListener('input', e => {
+  S.store[f] = e.target.value; if (f === 'url') updateScanCmd(); save();
+}));
+$('#mode').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; S.store.mode = b.dataset.v; save(); fillSetup(); });
+
+function renderScanInfo(){
+  const s = S.scan, el = $('#scanInfo');
+  if (!s) { el.innerHTML = ''; return; }
+  const n = Object.keys(s.checks || {}).length;
+  el.innerHTML = `<b>✓ ${esc(s.url)}</b> · ${n} checks pre-filled · ${esc((s.scannedAt || '').slice(0,10))}`
+    + (s.meta?.platform ? ` · ${esc(s.meta.platform)}` : '')
+    + (s.warnings || []).map(w => `<div class="warn">! ${esc(w)}</div>`).join('');
+}
+function renderPsiInfo(){
+  const p = S.psi, el = $('#psiInfo');
+  el.innerHTML = p ? `<b>Score ${p.score}/100</b> · LCP ${esc(p.lcp)} · TBT ${esc(p.tbt)} · ${esc(p.weight)}` : '';
+}
+
+function applyScan(d){
+  S.scan = {url:d.url, scannedAt:d.scannedAt, meta:d.meta, warnings:d.warnings || [], checks:d.checks};
+  if (!S.store.url) S.store.url = d.url.replace(/^https?:\/\//, '');
+  if (!S.store.name && d.meta?.title) S.store.name = d.meta.title.split(/[|\-–:]/)[0].trim();
+  if (d.meta?.currency && !S.store.revenue) S.store.cur = d.meta.currency;
+  if (d.meta?.platform && d.meta.platform !== 'Unknown') S.store.platform = d.meta.platform;
+  let n = 0;
+  Object.entries(d.checks || {}).forEach(([id, r]) => {
+    const cur = S.checks[id] || {};
+    if (cur.status && !cur.auto) return; // auditor's call wins
+    S.checks[id] = {...cur, status:r.status, evidence:r.evidence, auto:true}; n++;
+  });
+  save(); fillSetup(); toast(`Scan imported: ${n} checks pre-filled`);
+}
+
+async function runPsi(){
+  const url = S.store.url; if (!url) { toast('Add the store URL first'); return; }
+  const full = /^https?:/.test(url) ? url : 'https://' + url;
+  const b = $('#bPsi'); b.disabled = true; b.textContent = 'Running...';
+  $('#psiInfo').textContent = 'Lighthouse is loading the page on a simulated phone...';
+  try {
+    const key = $('#psiKey').value.trim();
+    const r = await fetch('https://www.googleapis.com/pagespeedonline/v5/runPagespeed?strategy=mobile&category=performance&url=' + encodeURIComponent(full) + (key ? '&key=' + encodeURIComponent(key) : ''));
+    const j = await r.json();
+    if (!r.ok) throw new Error(j.error?.message || r.status);
+    const L = j.lighthouseResult, a = L.audits;
+    const score = Math.round(L.categories.performance.score * 100);
+    S.psi = {score, lcp:a['largest-contentful-paint'].displayValue, tbt:a['total-blocking-time'].displayValue, weight:a['total-byte-weight'].displayValue};
+    const lcpS = a['largest-contentful-paint'].numericValue / 1000;
+    const status = score >= 50 && lcpS <= 2.5 ? 'pass' : score >= 30 ? 'partial' : 'fail';
+    const cur = S.checks.m_speed || {};
+    if (!cur.status || cur.auto) S.checks.m_speed = {...cur, status, auto:true, evidence:`PageSpeed mobile ${score}/100, LCP ${S.psi.lcp}, blocking ${S.psi.tbt}, page ${S.psi.weight}`};
+    save(); renderPsiInfo(); toast('PageSpeed done');
+  } catch(e) {
+    const quota = /quota/i.test(e.message);
+    $('#psiInfo').innerHTML = `<span style="color:var(--bad)">${quota ? 'Google\'s shared free quota is used up. Add a free API key above (Google Cloud > APIs > PageSpeed Insights API > Credentials), or run pagespeed.web.dev and set the Mobile speed check by hand.' : 'PageSpeed failed: ' + esc(e.message) + '. Try again, or run pagespeed.web.dev and set the check by hand.'}</span>`;
+  }
+  b.disabled = false; b.textContent = 'Run PageSpeed';
+}
+$('#bPsi').onclick = runPsi;
+try { $('#psiKey').value = localStorage.getItem('vikst-psi-key') || ''; } catch(e){}
+$('#psiKey').addEventListener('input', e => { try { localStorage.setItem('vikst-psi-key', e.target.value.trim()); } catch(_){} });
+
+/* Audit */
+function renderAudit(){
+  const act = active();
+  const done = act.filter(c => st(c.id)).length;
+  $('#side').innerHTML = `<div class="eyebrow" style="padding:6px 10px">${done} of ${act.length} checked</div>
+    <div class="progress"><i style="width:${100 * done / act.length}%"></i></div>`
+    + CATS.map(c => {
+      const list = act.filter(x => x.cat === c.id), d = list.filter(x => st(x.id)).length, s = catScore(c.id);
+      return `<button data-c="${c.id}" class="${c.id === cat ? 'on' : ''}"><span class="nm">${c.name}<div class="ct">${d}/${list.length} · ${c.stop}</div></span><span class="pill ${cls(s)}">${s === null ? '-' : s.toFixed(1)}</span></button>`;
+    }).join('')
+    + `<div style="padding:12px 10px 4px"><button class="btn sm" data-go="report" style="width:100%;justify-content:center">See report →</button></div>`;
+  const C = CATS.find(c => c.id === cat), list = act.filter(c => c.cat === cat), ci = CATS.indexOf(C);
+  $('#checks').innerHTML = `<div class="cathead"><div><div class="eyebrow">${C.stop}</div><h2>${C.name}</h2></div>
+    <button class="btn sm" data-bulk="pass">Mark unanswered as pass</button></div>`
+    + list.map(c => {
+      const r = S.checks[c.id] || {};
+      return `<div class="check" data-id="${c.id}"><div class="row"><div class="txt">
+        <h3>${esc(c.t)}</h3><div class="why">${esc(c.why)}</div>
+        <div class="tags">${c.i === 3 ? '<span class="tag hi">High impact</span>' : c.i === 2 ? '<span class="tag">Medium impact</span>' : '<span class="tag">Low impact</span>'}
+        <span class="tag">${EFFLBL[c.e]}</span>${r.auto ? '<span class="tag auto">Auto</span>' : ''}</div></div>
+        <div class="status">${['pass','partial','fail','na'].map(v => `<button data-v="${v}" class="${r.status === v ? 'on' : ''}">${{pass:'Pass',partial:'Partial',fail:'Fail',na:'N/A'}[v]}</button>`).join('')}</div></div>
+        ${r.evidence ? `<div class="evidence"><b>Scan:</b> ${esc(r.evidence)}</div>` : ''}
+        ${r.status === 'fail' || r.status === 'partial' || r.note ? `<textarea placeholder="What did you see? (shows in the report)" rows="1">${esc(r.note || '')}</textarea>` : ''}
+      </div>`;
+    }).join('')
+    + `<div class="navrow">${ci > 0 ? `<button class="btn" data-c="${CATS[ci-1].id}">← ${CATS[ci-1].name}</button>` : '<span></span>'}
+      ${ci < CATS.length - 1 ? `<button class="btn primary" data-c="${CATS[ci+1].id}">${CATS[ci+1].name} <i>→</i></button>` : `<button class="btn primary" data-go="report">See the report <i>→</i></button>`}</div>`;
+}
+document.addEventListener('click', e => {
+  const g = e.target.closest('[data-go]'); if (g) { go(g.dataset.go); return; }
+  const c = e.target.closest('[data-c]'); if (c && view === 'audit') { cat = c.dataset.c; renderAudit(); if (!c.closest('#side')) window.scrollTo({top:0}); return; }
+  const s = e.target.closest('.status button');
+  if (s) {
+    const id = s.closest('.check').dataset.id, cur = S.checks[id] || {};
+    S.checks[id] = {...cur, status: cur.status === s.dataset.v ? undefined : s.dataset.v, auto:false};
+    save(); renderAudit(); return;
+  }
+  const bk = e.target.closest('[data-bulk]');
+  if (bk) { active().filter(x => x.cat === cat && !st(x.id)).forEach(x => S.checks[x.id] = {...(S.checks[x.id] || {}), status:'pass'}); save(); renderAudit(); }
+});
+document.addEventListener('input', e => {
+  if (e.target.matches('.check textarea')) { const id = e.target.closest('.check').dataset.id; S.checks[id] = {...(S.checks[id] || {}), note:e.target.value}; save(); }
+});
+$('#steps').addEventListener('click', e => { const b = e.target.closest('button'); if (b) go(b.dataset.v); });
+
+/* Report */
+function dial(score){
+  const R = 86, C = 2 * Math.PI * R, p = Math.max(0, Math.min(1, score / 10));
+  return `<div class="dial"><svg width="200" height="200" viewBox="0 0 200 200"><circle cx="100" cy="100" r="${R}" fill="none" stroke="var(--bg)" stroke-width="14"/>
+    <circle cx="100" cy="100" r="${R}" fill="none" stroke="${colr(score)}" stroke-width="14" stroke-linecap="round" stroke-dasharray="${C * p} ${C}"/></svg>
+    <div class="n"><b>${score.toFixed(1)}</b><span>out of 10</span></div></div>`;
+}
+const leakText = l => (S.checks[l.id] || {}).note || (S.checks[l.id] || {}).evidence || '';
+function renderReport(){
+  const sc = overall(), act = active(), answered = act.filter(c => st(c.id) && st(c.id) !== 'na').length;
+  const s = S.store, name = esc(s.name || s.url || 'Your store');
+  if (sc === null || answered < 8) {
+    $('#report').innerHTML = `<div class="report empty"><h2>Not enough checks yet</h2><p class="muted">Answer at least 8 checks (${answered} so far) to generate the report.</p><button class="btn primary" data-go="audit">Continue the audit <i>→</i></button></div>`;
+    return;
+  }
+  const b = band(sc), L = leaks(), top = L.slice(0, 3), rev = revenue(), cur = s.cur;
+  const date = new Date(S.date).toLocaleDateString('en-GB', {day:'numeric', month:'long', year:'numeric'});
+  const quick = L.filter(l => l.e === 'S'), mid = L.filter(l => l.e === 'M'), big = L.filter(l => l.e === 'L');
+  const li = arr => arr.length ? arr.slice(0, 6).map(l => `<li>${esc(l.fix)}</li>`).join('') + (arr.length > 6 ? `<li class="muted">+${arr.length - 6} more in the findings table</li>` : '') : '<li class="muted">Nothing here</li>';
+  let money = '';
+  if (rev) {
+    const lo = rev.r * b.lo, hi = rev.r * b.hi;
+    const ses = +s.sessions, aov = +s.aov;
+    money = `<div class="rsec"><div class="eyebrow">What the leaks could cost</div><h2>An estimated ${fmt(lo, cur)} to ${fmt(hi, cur)} a month</h2>
+      <div class="money"><div class="box"><div class="eyebrow">At risk each month</div><div class="big">${fmt(lo, cur)} - ${fmt(hi, cur)}</div>
+        <div class="muted" style="font-size:13px">About ${fmt(lo * 12, cur)} to ${fmt(hi * 12, cur)} a year.</div>
+        <div class="formula">${fmt(rev.r, cur)}${rev.derived ? ' (sessions × CR × AOV)' : ''} × ${Math.round(b.lo * 100)}-${Math.round(b.hi * 100)}% (score band ${b.k === 'low' ? 'below 5' : b.k === 'mid' ? '5 to 7' : '7 and up'})</div></div>
+      ${ses > 0 && aov > 0 ? `<div class="box"><div class="eyebrow">Each +0.1% conversion rate</div><div class="big">+${fmt(ses * .001 * aov, cur)}</div>
+        <div class="muted" style="font-size:13px">per month at today's traffic and order value.</div>
+        <div class="formula">${ses.toLocaleString('en')} sessions × 0.1% × ${fmt(aov, cur)}</div></div>` : `<div class="box"><div class="eyebrow">Sharpen the number</div><p class="muted" style="font-size:13px;margin:6px 0 0">Share monthly sessions, conversion rate and order value and we will size each fix against your real numbers.</p></div>`}
+      </div><p class="muted" style="font-size:12px;margin-top:10px">This is a scenario range based on the audit score, not a promise. Real impact depends on traffic quality, pricing and execution.</p></div>`;
+  }
+  const rows = L, wins = act.filter(c => st(c.id) === 'pass');
+  const isP = s.mode === 'prospect';
+  $('#report').innerHTML = `<div class="report">
+    ${S.demo ? '<div class="illus">Example report - illustrative store, not a real audit</div>' : ''}
+    <div class="rhead"><div><div class="logo"><svg class="vlogo" style="height:22px;width:auto" viewBox="0 0 136.788 32.32" role="img" aria-label="VIKST"><use href="#vikst-logo"/></svg></div><div class="eyebrow" style="margin-top:10px">Conversion audit</div></div>
+      <div style="text-align:right"><b>${name}</b><div class="muted" style="font-size:13px">${esc(s.url)}<br>${date}${s.auditor ? ' · ' + esc(s.auditor) : ''}</div></div></div>
+    <div class="hero">${dial(sc)}<div>
+      <span class="verdict" style="background:${b.bg};color:${b.c}">${b.lbl}</span>
+      <h1 style="font-size:26px">${L.length} conversion leaks found, ${L.filter(l => l.i === 3).length} of them high impact.</h1>
+      <p class="muted" style="margin:0">We followed the path a shopper takes: entry page, collections, product page, cart and policies, on mobile, plus the market details that decide whether a visit becomes an order. ${answered} checks, ranked by what they cost you.</p>
+    </div></div>
+    <div class="bars">${CATS.map(c => { const v = catScore(c.id); return v === null ? '' : `<div class="bar"><span>${c.name}</span><span class="t"><i style="width:${v * 10}%;background:${colr(v)}"></i></span><b>${v.toFixed(1)}</b></div>`; }).join('')}</div>
+    <div class="rsec" style="margin-top:28px"><div class="eyebrow">Fix these first</div><h2>The ${top.length} biggest leaks</h2>
+      <div class="leaks">${top.map((l, i) => `<div class="leak"><div class="num">0${i + 1}</div><div>
+        <div class="tags" style="margin:0 0 6px"><span class="tag ${l.i === 3 ? 'hi' : ''}">${l.i === 3 ? 'High' : l.i === 2 ? 'Medium' : 'Low'} impact</span><span class="tag">${CATS.find(c => c.id === l.cat).name}</span><span class="tag">${EFFLBL[l.e]}</span></div>
+        <h3 style="font-size:17px">${esc(l.t)}${l.status === 'partial' ? ' <span class="muted" style="font-weight:500">(partly there)</span>' : ''}</h3>
+        <p class="muted" style="margin:4px 0 0">${esc(l.why)}</p>
+        <dl class="move">${leakText(l) ? `<dt>What we saw</dt><dd>${esc(leakText(l))}</dd>` : ''}<dt>First move</dt><dd>${esc(l.fix)}</dd><dt>What VIKST builds</dt><dd>${esc(l.build)}</dd></dl>
+      </div></div>`).join('') || '<p class="muted">No leaks found. Impressive.</p>'}</div></div>
+    ${money}
+    <div class="rsec"><div class="eyebrow">Roadmap</div><h2>What we would do, in order</h2>
+      <div class="road"><div class="col"><h3>Week 1-2 · Quick wins</h3><ul>${li(quick)}</ul></div>
+      <div class="col"><h3>Week 3-6 · Builds</h3><ul>${li(mid)}</ul></div>
+      <div class="col"><h3>Month 2+ · Projects</h3><ul>${li(big)}</ul></div></div></div>
+    ${packagesHtml(L, sc)}
+    <div class="rsec"><div class="eyebrow">All findings</div><h2>Every leak, biggest first</h2>
+      <table><thead><tr><th>Status</th><th>Check</th><th>Area</th><th>Notes</th></tr></thead><tbody>
+      ${rows.map(c => { const r = S.checks[c.id]; return `<tr><td><span class="st ${r.status}">${r.status.toUpperCase()}</span></td><td><b style="font-weight:600">${esc(c.t)}</b>${r.status !== 'pass' ? `<div class="muted" style="font-size:12px">${esc(c.fix)}</div>` : ''}</td><td class="muted">${CATS.find(x => x.id === c.cat).name}</td><td class="muted" style="font-size:12px">${esc(r.note || r.evidence || '')}</td></tr>`; }).join('')}
+      </tbody></table>
+      ${wins.length ? `<h3 style="margin-top:26px">Already working (${wins.length})</h3><div class="wins">${wins.map(c => `<span>✓ ${esc(c.t)}</span>`).join('')}</div>` : ''}</div>
+    <div class="cta"><div><h2>${isP ? 'Not sure which fits?' : 'Next step'}</h2><p class="muted" style="margin:4px 0 0">${isP ? 'Book a free 20-minute call. We walk you through this report, check it against your numbers and scope the right package with you. Nothing to sign.' : 'Pick a package and we will send the scope and timeline this week.'}</p></div>
+      ${s.ctaUrl ? `<a href="${esc(s.ctaUrl)}" target="_blank" rel="noopener">${isP ? 'Book a call' : 'Reply to start'} →</a>` : ''}</div>
+  </div>`;
+}
+
+/* One-time packages. Third card adapts: Migration when the store is off Shopify, Tailored otherwise. */
+const PACKS = {
+  express:{name:'CRO Express', time:'2-3 weeks', fits:'Your theme works, it just leaks. We fix what this audit found, nothing more.',
+    inc:['The quick wins and top leaks from this report, built on your current theme','Custom sections where an app or a setting will not do','Mobile-first QA on real devices','Before/after check of the fixed pages']},
+  custom:{name:'Custom Store', time:'5-8 weeks', fits:'The full VIKST recipe: a store designed around your brand, with conversion built in from day one.',
+    inc:['Brand deep dive: positioning, customer, competitors','Custom Figma design for home, collection, product and cart','Custom Shopify build, every section editable by your team','Every leak in this report designed out, not patched','Speed, tracking and Arabic/RTL where needed']},
+  migrate:{name:'Move to Shopify', time:'8-12 weeks', fits:'Everything in Custom Store, rebuilt on Shopify.',
+    inc:['Everything in Custom Store','Products, customers and order history migrated','URL redirects to keep your Google rankings','Payments, shipping, apps and tracking set up and tested']},
+  tailored:{name:'Tailored', time:'Scoped together', fits:'Need something in between? We scope it around your goals and budget.',
+    inc:['Pick the pages and fixes that matter most to you','Mix of fixes on your current theme and new custom sections','Phased delivery if you prefer to spread it out','Fixed scope and timeline agreed before we start']},
+};
+function pickPackage(L, sc){
+  const p = S.store.platform || 'Shopify';
+  if (p !== 'Shopify') return {id:'migrate', why:`you are on ${p}; moving to Shopify unlocks the conversion tools this audit recommends.`};
+  const bigFails = L.filter(l => l.e !== 'S' && l.status === 'fail').length, hi = L.filter(l => l.i === 3).length;
+  if (sc < 6.5 || (sc < 7.5 && bigFails >= 5) || ['entry','pdp'].filter(c => (catScore(c) ?? 10) < 6).length === 2)
+    return {id:'custom', why:`with a ${sc.toFixed(1)} score and ${hi} high-impact leaks across the core pages, patching the theme would cost almost as much as designing it right.`};
+  return {id:'express', why:`the store's foundations are solid (${sc.toFixed(1)}/10); fixing the ${L.length} leaks on your current theme is the fastest return.`};
+}
+function packagesHtml(L, sc){
+  const pr = pickPackage(L, sc), third = (S.store.platform || 'Shopify') !== 'Shopify' ? 'migrate' : 'tailored';
+  const quick = L.filter(l => l.e === 'S').length;
+  const covers = {express:`Fixes ${Math.min(L.length, quick + 3)} of the ${L.length} leaks found`, custom:`Fixes all ${L.length} leaks found`, migrate:`Fixes all ${L.length} leaks found`, tailored:'You choose which leaks to fix'};
+  return `<div class="rsec"><div class="eyebrow">How we fix it</div><h2>One project, three ways to run it</h2>
+    <div class="pk">${['express','custom',third].map(id => { const k = PACKS[id]; return `<div class="col ${id === pr.id ? 'rec' : ''}">
+      ${id === pr.id ? '<span class="badge">Recommended</span>' : ''}<div class="time">${k.time}</div><h3>${k.name}</h3>
+      <div class="fits">${k.fits}</div><div class="covers">${covers[id]}</div><ul>${k.inc.map(i => `<li>${i}</li>`).join('')}</ul></div>`; }).join('')}</div>
+    <div class="why-rec"><b>Why ${PACKS[pr.id].name} for ${esc(S.store.name || 'you')}:</b> ${esc(pr.why)}</div></div>`;
+}
+
+function waSummary(){
+  const sc = overall(); if (sc === null) return '';
+  const s = S.store, L = leaks(), b = band(sc), rev = revenue();
+  let t = `Hi! We ran a conversion audit on *${s.name || s.url}* 👀\n\n*Score: ${sc.toFixed(1)}/10* - ${b.lbl.toLowerCase()}\n${L.length} leaks found, ${L.filter(l => l.i === 3).length} high impact.\n\n*Top fixes:*\n`;
+  t += L.slice(0, 3).map(l => `• ${l.t}: ${l.fix}`).join('\n');
+  const pr = pickPackage(L, sc);
+  t += `\n\n*What we'd recommend:* ${PACKS[pr.id].name} (${PACKS[pr.id].time}) - ${pr.why}`;
+  if (rev) t += `\n\nOn ~${fmt(rev.r, s.cur)}/month that is roughly *${fmt(rev.r * b.lo, s.cur)} - ${fmt(rev.r * b.hi, s.cur)}* at risk each month (estimate, not a promise).`;
+  t += `\n\nFull report attached. ${s.mode === 'prospect' ? 'Happy to walk you through it on a quick call 🙌' : 'Let us know and we will start on the quick wins 🚀'}\n\n// ${s.auditor || 'VIKST'}`;
+  return t;
+}
+$('#bWa').onclick = async () => { const t = waSummary(); try { await navigator.clipboard.writeText(t); toast('WhatsApp summary copied'); } catch(e) { prompt('Copy this:', t); } };
+$('#bPrint').onclick = () => {
+  const old = document.title; const n = (S.store.name || S.store.url || 'store').replace(/[^\w-]+/g, '-');
+  document.title = `VIKST-CRO-Audit-${n}-${S.date}`; window.print(); setTimeout(() => document.title = old, 500);
+};
+
+/* File: save / open (audit or scan) */
+$('#bSave').onclick = () => {
+  const n = (S.store.name || S.store.url || 'store').replace(/[^\w-]+/g, '-');
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify({tool:'vikst-cro-audit', ...S}, null, 2)], {type:'application/json'}));
+  a.download = `${n}-cro-audit.json`; a.click(); toast('Audit saved');
+};
+$('#bOpen').onclick = () => $('#file').click();
+$('#drop').onclick = () => $('#file').click();
+function loadFile(f){
+  const rd = new FileReader();
+  rd.onload = () => {
+    try {
+      const d = JSON.parse(rd.result);
+      if (d.tool === 'vikst-cro-scan') { if (d.error) throw new Error(d.error); applyScan(d); }
+      else if (d.tool === 'vikst-cro-audit') { delete d.tool; S = Object.assign(blank(), d); save(); fillSetup(); go(view); toast('Audit opened'); }
+      else throw new Error('Not a VIKST audit or scan file');
+    } catch(e) { toast('Could not open: ' + e.message); }
+  };
+  rd.readAsText(f);
+}
+$('#file').onchange = e => { if (e.target.files[0]) loadFile(e.target.files[0]); e.target.value = ''; };
+const dz = $('#drop');
+['dragenter','dragover'].forEach(ev => dz.addEventListener(ev, e => { e.preventDefault(); dz.classList.add('over'); }));
+['dragleave','drop'].forEach(ev => dz.addEventListener(ev, e => { e.preventDefault(); dz.classList.remove('over'); }));
+dz.addEventListener('drop', e => { if (e.dataTransfer.files[0]) loadFile(e.dataTransfer.files[0]); });
+$('#bNew').onclick = () => { if (!confirm('Start a new audit? Save this one first if you need it.')) return; S = blank(); save(); cat = 'entry'; fillSetup(); go('setup'); };
+
+/* Example audit */
+function demo(){
+  S = blank(); S.demo = true;
+  Object.assign(S.store, {url:'example-store.com', name:'Example Store', market:'gcc', auditor:'VIKST', ctaUrl:'https://vikst.com', revenue:'', cur:'AED', sessions:'60000', cr:'1.1', aov:'260'});
+  const set = {e_hero:'fail',e_cta:'partial',e_usp:'partial',e_announce:'pass',e_best:'pass',e_popup:'fail',c_nav:'pass',c_search:'partial',c_filters:'pass',c_cards:'partial',
+    p_images:'pass',p_price:'pass',p_benefits:'partial',p_delivery:'fail',p_sticky:'fail',p_upsell:'fail',p_size:'pass',t_reviews:'partial',t_ugc:'fail',t_returns:'partial',t_contact:'pass',t_payment:'pass',t_guarantee:'fail',
+    k_drawer:'partial',k_cost:'fail',k_upsell:'fail',k_express:'pass',k_bnpl:'pass',k_discount:'partial',m_speed:'partial',m_weight:'fail',m_lazy:'pass',m_tap:'pass',
+    l_currency:'pass',l_cod:'partial',l_lang:'fail',l_whatsapp:'pass',l_delivery:'fail',x_pixels:'pass',x_behaviour:'fail',x_email:'partial',x_abandon:'pass'};
+  const notes = {e_hero:'Hero is a lifestyle image with the brand name only - no offer or reason to buy on the first mobile screen.',
+    p_delivery:'No delivery promise near Add to cart; shipping times only on the FAQ page.', k_cost:'Delivery fee appears for the first time on checkout step 2.',
+    m_weight:'26 third-party scripts on the home page, 4 from apps that are no longer used.'};
+  Object.entries(set).forEach(([k, v]) => S.checks[k] = {status:v, note:notes[k] || ''});
+  save(); fillSetup(); go('report');
+}
+$('#bDemo').onclick = demo;
+
+/* init */
+fillSetup();
+const q = new URLSearchParams(location.search);
+if (q.has('demo')) demo(); else if (q.get('view')) go(q.get('view'));
+</script>
+</body>
+</html>
