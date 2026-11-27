@@ -29,8 +29,7 @@ Browsers can't read other sites' HTML (CORS), so `scan.js` fetches pages through
 - Scanner reads HTML, not rendered JS: headless/Hydrogen stores return fewer checks (it warns). Shopify rate-limits repeat scans (429) - wait a minute and re-run.
 - Cart drawer contents, popups, checkout and flows always need eyes.
 
-## One-time packages (report "How we fix it")
-- **CRO Express** (2-3 wks): fix the audit's leaks on the current theme. Recommended when score >= 6.5 and few medium/large builds.
-- **Custom Store** (5-8 wks): the VIKST recipe - brand deep dive, Figma design, custom Shopify build. Recommended when score < 6.5, score < 7.5 with 5+ failed medium/large builds, or both Clear offer and Product page score under 6.
-- **Third card adapts:** *Move to Shopify* (8-12 wks) when Platform isn't Shopify (auto-detected by the scan, incl. Salla/Zid/Woo), otherwise *Tailored*.
-- Copy and timelines: `PACKS` in `cro-audit.html`; rules: `pickPackage()`.
+## Report
+- VIKST brand (green / tan / sand, Noto Serif Display + Poppins), VIKST logo x client logo (auto-detected by the scan, editable in Setup).
+- "Your numbers": conversion rate ranked against general Shopify benchmarks (avg ~1.4%, top 20% ~3.2%, `CR_AVG` / `CR_TOP`), AOV, revenue, plus the leaks that move each (`AOV_IDS`). Any one of revenue / sessions / CR / AOV is derived from the other three.
+- No package recommendation. "Full findings list" toggle in the report bar adds the full table (off by default to keep the PDF short).

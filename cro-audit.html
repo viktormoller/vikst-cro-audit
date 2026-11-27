@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>VIKST CRO Audit</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Serif+Display:wght@300;400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#f4f4f2;--panel:#fff;--ink:#1a1b1c;--muted:#585858;--line:#e7e7e5;--blue:#3e55e6;--blue-soft:#e2e5fc;--blue-deep:#4831b0;
 --good:#1f8a4c;--good-soft:#e3f4ea;--warn:#b7791f;--warn-soft:#fdf1dc;--bad:#c2362b;--bad-soft:#fbe5e3;--na:#9a9a9a}
@@ -219,13 +219,76 @@ td{padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
     .seg button,.status button,.side button,.leak .num{border-radius:18px}.tag,.st{border-radius:10px}
   }
 }
+/* Report: VIKST brand paper (green / tan / sand, Noto Serif Display + Poppins) */
+.report{--bg:#f4efe7;--panel:#fff;--ink:#1e1e1e;--muted:#6f6a64;--line:#e4e0da;--good:#2f6b4f;--good-soft:#e2ece5;--warn:#a8743f;--warn-soft:#f5eadc;--bad:#b4553f;--bad-soft:#f6e4de;--blue:#1b281f;--blue-soft:#ece6db;--na:#9a948c;
+  color:var(--ink);background:#fff!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border:1px solid var(--line)!important;box-shadow:0 40px 80px -40px rgba(0,0,0,.45)!important;
+  font-family:Poppins,Inter,system-ui,sans-serif;font-weight:300;padding:0!important;overflow:hidden}
+.report b,.report h3,.report strong{font-weight:500}
+.report h1,.report h2{font-family:'Noto Serif Display',Georgia,serif;font-weight:300;letter-spacing:0}
+.report h2{font-size:26px;line-height:1.15;margin-top:4px}
+.report .eyebrow{color:#b8895a;font-weight:500;letter-spacing:.18em}
+.report .body{padding:4px 48px 48px}
+.report .illus{margin:0;border-radius:0}
+.report.empty{padding:60px 20px!important}
+.cover{background:#1b281f;color:#f3efe8;padding:34px 48px 38px}
+.cv-top{display:flex;align-items:center;gap:14px;min-height:40px}
+.cv-top .vlogo{height:20px;width:auto;color:#f3efe8;display:block}
+.cv-top .x{color:rgba(243,239,232,.45);font-size:15px}
+.cv-top .clogo{display:inline-flex;align-items:center;height:40px;background:#f4efe7;border-radius:12px;padding:6px 12px}
+.cv-top .clogo img{max-height:28px;max-width:140px;object-fit:contain;display:block}
+.cv-top .meta{margin-left:auto;text-align:right;font-size:12px;color:rgba(243,239,232,.65)}
+.cv-main{display:grid;grid-template-columns:1fr 200px;gap:32px;align-items:center;margin-top:38px}
+.cover h1{font-size:46px;line-height:1.05;margin:10px 0 6px;color:#f3efe8}
+.cover .url{color:rgba(243,239,232,.55);font-size:13px}
+.cover .verdict{margin:22px 0 0;background:rgba(184,137,90,.2);color:#e0bd93}
+.cover .sum{margin:12px 0 0;font-size:14px;color:rgba(243,239,232,.8);max-width:44ch}
+.cover .dial circle:first-child{stroke:rgba(243,239,232,.12)}
+.cover .dial circle:last-child{stroke:#b8895a}
+.cover .dial .n b{color:#f3efe8;font-family:'Noto Serif Display',Georgia,serif;font-weight:300}
+.cover .dial .n span{color:rgba(243,239,232,.6)}
+.report .rsec{border-top:1px solid var(--line);padding:30px 0}
+.report .bars{margin-top:16px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:16px}
+.kpi{background:var(--bg);border-radius:22px;padding:18px 20px}
+.kpi .v{font-family:'Noto Serif Display',Georgia,serif;font-weight:300;font-size:32px;white-space:nowrap;line-height:1.1;margin:6px 0 8px}
+.kpi .sub{font-size:12.5px;color:var(--muted)}
+.kpi .sub b{color:var(--ink)}
+.chip{display:inline-block;font-size:11px;font-weight:500;letter-spacing:.04em;border-radius:999px;padding:3px 10px}
+.chip.b{background:var(--bad-soft);color:var(--bad)}.chip.w{background:var(--warn-soft);color:var(--warn)}.chip.g{background:var(--good-soft);color:var(--good)}
+.scale{position:relative;height:8px;border-radius:9px;background:linear-gradient(90deg,#e8c9bf,#ecd9bf 30%,#cfe0d4 62%,#b9d3c2);margin:16px 0 28px}
+.scale .me{position:absolute;top:50%;width:16px;height:16px;border-radius:50%;background:#1b281f;border:3px solid #fff;transform:translate(-50%,-50%);box-shadow:0 1px 4px rgba(0,0,0,.3)}
+.scale .mk{position:absolute;top:14px;font-size:10px;color:var(--muted);transform:translateX(-50%);white-space:nowrap}
+.scale .mk::before{content:"";position:absolute;left:50%;top:-8px;width:1px;height:6px;background:var(--muted)}
+.levers{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.lever{border:1px solid var(--line);border-radius:22px;padding:16px 20px}
+.lever ol{margin:8px 0 0;padding-left:18px;font-size:13px}.lever li{margin-bottom:4px}
+.report .leak{background:#fff;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none;border:1px solid var(--line)}
+.report .leak h3{font-size:16px}
+.report .leak .num{background:#1b281f;color:#e0bd93;font-family:'Noto Serif Display',Georgia,serif;font-weight:400}
+.report .road .col{background:var(--bg);border:0}
+.report .road .col h3{margin-top:2px}
+.report .why-rec{background:var(--bg);border:0}
+.report .cta{background:#1b281f;color:#f3efe8;margin-top:24px}
+.report .cta a{background:#b8895a;color:#1b281f;font-weight:500}
+.report .wins span.more{background:var(--bg);color:var(--muted)}
+.report .tag{background:var(--bg);color:var(--muted)}.report .tag.hi{background:var(--bad-soft);color:var(--bad)}
+@supports (corner-shape:squircle){.cv-top .clogo,.kpi,.lever,.chip{corner-shape:squircle}.kpi,.lever{border-radius:34px}.cv-top .clogo{border-radius:18px}}
+@media screen and (max-width:860px){.cover{padding:26px 22px}.report .body{padding:4px 22px 28px}.cv-main,.levers{grid-template-columns:1fr}.cover .dial{margin:0}.cover h1{font-size:36px}}
 @media print{
   @page{margin:14mm}
   :root{--bg:#f4f4f2;--panel:#fff;--ink:#1a1b1c;--muted:#585858;--line:#e7e7e5}
   body{background:#fff}
   header.top,.rbar,section.view:not(#v-report),.toast{display:none!important}
   #v-report{display:block!important;padding:0}
-  .report{border:0;padding:0;max-width:none}
+  .report{border:0!important;box-shadow:none!important;max-width:none;border-radius:0!important}
+  .cover{border-radius:18px}
+  .report .body{padding:0 4px}
+  .kpi,.lever,.cover{break-inside:avoid}
+  .kpi .v{font-size:24px}
+  .report .rsec{padding:20px 0}
+  .cover{padding:28px 36px 30px}
+  .cv-main{margin-top:26px}
+  .report .cta{margin-top:12px;padding:22px 26px}
   .leak,.road .col,.money .box,tr,.cta,.pk{break-inside:avoid}
   .rsec{break-inside:auto}
   h2,.eyebrow{break-after:avoid}
@@ -282,8 +345,9 @@ td{padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
         </select></label>
         <label class="f">Prepared by<input id="auditor" placeholder="Thomas"></label>
         <label class="f">Call-to-action link<input id="ctaUrl" placeholder="https://vikst.com/book"></label>
+        <label class="f full">Client logo (image link, filled by the scan)<input id="logo" placeholder="https://cdn.shopify.com/.../logo.png" autocomplete="off"></label>
       </div>
-      <div class="eyebrow" style="margin:22px 0 8px">Store numbers (optional, makes the money section real)</div>
+      <div class="eyebrow" style="margin:22px 0 8px">Store numbers (optional, powers "Your numbers" in the report)</div>
       <div class="fields">
         <label class="f">Monthly revenue<input id="revenue" type="number" min="0" placeholder="50000"></label>
         <label class="f">Currency<select id="cur"><option>USD</option><option>AED</option><option>SAR</option><option>EUR</option><option>GBP</option><option>KWD</option><option>QAR</option></select></label>
@@ -324,6 +388,7 @@ td{padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
 <!-- 3. REPORT -->
 <section class="view" id="v-report"><div class="wrap">
   <div class="rbar">
+    <button class="btn" id="bFull">Full findings list: off</button>
     <button class="btn" id="bWa">Copy WhatsApp summary</button>
     <button class="btn primary" id="bPrint">Save as PDF <i>↓</i></button>
   </div>
@@ -406,7 +471,7 @@ const EFFLBL = {S:'Quick win', M:'Medium build', L:'Bigger project'};
 
 /* ---------------------------- state ---------------------------- */
 const KEY = 'vikst-cro-audit-v1';
-const blank = () => ({store:{url:'',name:'',market:'gcc',platform:'Shopify',mode:'prospect',auditor:'',ctaUrl:'',revenue:'',cur:'USD',sessions:'',cr:'',aov:''}, checks:{}, scan:null, psi:null, demo:false, date:new Date().toISOString().slice(0,10)});
+const blank = () => ({store:{url:'',name:'',market:'gcc',platform:'Shopify',mode:'prospect',auditor:'',ctaUrl:'',logo:'',revenue:'',cur:'USD',sessions:'',cr:'',aov:''}, checks:{}, scan:null, demo:false, full:false, date:new Date().toISOString().slice(0,10)});
 let S = blank(), cat = 'entry', view = 'setup';
 try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && s.store) S = Object.assign(blank(), s); } catch(e){}
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e){} };
@@ -459,7 +524,7 @@ function go(v){
 }
 
 /* Setup */
-const FIELDS = ['url','name','market','platform','auditor','ctaUrl','revenue','cur','sessions','cr','aov'];
+const FIELDS = ['url','name','market','platform','auditor','ctaUrl','logo','revenue','cur','sessions','cr','aov'];
 function fillSetup(){
   FIELDS.forEach(f => $('#' + f).value = S.store[f] ?? '');
   $$('#mode button').forEach(b => b.classList.toggle('on', b.dataset.v === S.store.mode));
@@ -488,6 +553,7 @@ function applyScan(d){
   if (!S.store.url) S.store.url = d.url.replace(/^https?:\/\//, '');
   if (!S.store.name && d.meta?.title) S.store.name = d.meta.title.split(/[|\-–:]/)[0].trim();
   if (d.meta?.currency && !S.store.revenue) S.store.cur = d.meta.currency;
+  if (d.meta?.logo && !S.store.logo) S.store.logo = d.meta.logo;
   if (d.meta?.platform && d.meta.platform !== 'Unknown') S.store.platform = d.meta.platform;
   let n = 0;
   Object.entries(d.checks || {}).forEach(([id, r]) => {
@@ -583,9 +649,46 @@ function dial(score){
     <div class="n"><b>${score.toFixed(1)}</b><span>out of 10</span></div></div>`;
 }
 const leakText = l => (S.checks[l.id] || {}).note || (S.checks[l.id] || {}).evidence || '';
+/* Store numbers: fill the missing one from the other three where possible */
+function numbers(){
+  const s = S.store; let r = +s.revenue || 0, ses = +s.sessions || 0, cr = +s.cr || 0, aov = +s.aov || 0;
+  if (!cr && r && ses && aov) cr = r / aov / ses * 100;
+  if (!aov && r && ses && cr) aov = r / (ses * cr / 100);
+  if (!r && ses && cr && aov) r = ses * cr / 100 * aov;
+  return {r, ses, cr, aov};
+}
+/* General Shopify benchmarks: average ~1.4%, top 20% above ~3.2% */
+const CR_AVG = 1.4, CR_TOP = 3.2;
+const crRate = cr => cr < 1 ? {lbl:'Below average', k:'b'} : cr < 2 ? {lbl:'Around average', k:'w'} : cr < CR_TOP ? {lbl:'Above average', k:'g'} : {lbl:'Top 20%', k:'g'};
+const AOV_IDS = ['p_upsell','k_upsell','k_drawer','e_announce'];
+function numbersHtml(L){
+  const n = numbers(), cur = S.store.cur;
+  if (!n.cr && !n.aov) return `<div class="rsec"><div class="eyebrow">Your numbers</div><h2>Where you rank</h2>
+    <div class="why-rec">Share your monthly sessions, conversion rate and average order value and we will rank them against Shopify benchmarks and size every fix in money.</div></div>`;
+  const crL = L.filter(l => !AOV_IDS.includes(l.id)).slice(0, 3), aovL = L.filter(l => AOV_IDS.includes(l.id)).slice(0, 3);
+  let crBox = '';
+  if (n.cr) {
+    const rt = crRate(n.cr), pos = x => Math.min(x, 5) / 5 * 100, next = [CR_AVG, 2, CR_TOP].find(t => t > n.cr);
+    const gain = next && n.ses && n.aov ? n.ses * (next - n.cr) / 100 * n.aov : null;
+    crBox = `<div class="kpi"><div class="eyebrow">Conversion rate</div><div class="v">${n.cr.toFixed(2)}%</div><span class="chip ${rt.k}">${rt.lbl}</span>
+      <div class="scale"><span class="mk" style="left:${pos(CR_AVG)}%">Avg ${CR_AVG}%</span><span class="mk" style="left:${pos(CR_TOP)}%">Top 20% ${CR_TOP}%</span><span class="me" style="left:${pos(n.cr)}%"></span></div>
+      <div class="sub">${gain ? `Reaching ${next}% = <b>+${fmt(gain, cur)}</b> a month at today's traffic.` : next ? `Next level: ${next}%.` : 'Already in the top 20% of Shopify stores.'}</div></div>`;
+  }
+  const aovBox = n.aov ? `<div class="kpi"><div class="eyebrow">Average order value</div><div class="v">${fmt(n.aov, cur)}</div>
+      <div class="sub" style="margin-top:12px">${n.r ? `Every +10% on order value = <b>+${fmt(n.r * .1, cur)}</b> a month.` : 'Lifted with bundles, upsells and a free-shipping threshold.'}</div></div>` : '';
+  const revBox = n.r ? `<div class="kpi"><div class="eyebrow">Monthly revenue</div><div class="v">${fmt(n.r, cur)}</div>
+      <div class="sub" style="margin-top:12px">${n.ses ? `${Math.round(n.ses).toLocaleString('en')} sessions a month` : ''}${+S.store.revenue ? '' : ' (estimated from sessions, CR and AOV)'}</div></div>` : '';
+  const ol = (arr, none) => arr.length ? `<ol>${arr.map(l => `<li>${esc(l.t)}</li>`).join('')}</ol>` : `<p class="muted" style="margin:8px 0 0;font-size:13px">${none}</p>`;
+  return `<div class="rsec"><div class="eyebrow">Your numbers</div><h2>Where you rank</h2>
+    <div class="kpis">${crBox}${aovBox}${revBox}</div>
+    <div class="levers"><div class="lever"><h3>To lift conversion rate</h3>${ol(crL, 'No conversion leaks found.')}</div>
+      <div class="lever"><h3>To lift order value</h3>${ol(aovL, 'Upsells, bundles and a free-shipping threshold are already in place.')}</div></div>
+    <p class="muted" style="font-size:11.5px;margin-top:10px">Benchmarks are general Shopify averages; they vary by category, price point and traffic source.</p></div>`;
+}
 function renderReport(){
   const sc = overall(), act = active(), answered = act.filter(c => st(c.id) && st(c.id) !== 'na').length;
   const s = S.store, name = esc(s.name || s.url || 'Your store');
+  $('#bFull').textContent = 'Full findings list: ' + (S.full ? 'on' : 'off');
   if (sc === null || answered < 8) {
     $('#report').innerHTML = `<div class="report empty"><h2>Not enough checks yet</h2><p class="muted">Answer at least 8 checks (${answered} so far) to generate the report.</p><button class="btn primary" data-go="audit">Continue the audit <i>→</i></button></div>`;
     return;
@@ -593,92 +696,59 @@ function renderReport(){
   const b = band(sc), L = leaks(), top = L.slice(0, 3), rev = revenue(), cur = s.cur;
   const date = new Date(S.date).toLocaleDateString('en-GB', {day:'numeric', month:'long', year:'numeric'});
   const quick = L.filter(l => l.e === 'S'), mid = L.filter(l => l.e === 'M'), big = L.filter(l => l.e === 'L');
-  const li = arr => arr.length ? arr.slice(0, 6).map(l => `<li>${esc(l.fix)}</li>`).join('') + (arr.length > 6 ? `<li class="muted">+${arr.length - 6} more in the findings table</li>` : '') : '<li class="muted">Nothing here</li>';
+  const li = arr => arr.length ? arr.slice(0, 3).map(l => `<li>${esc(l.fix)}</li>`).join('') + (arr.length > 3 ? `<li class="muted">+${arr.length - 3} more</li>` : '') : '<li class="muted">Nothing here</li>';
   let money = '';
   if (rev) {
     const lo = rev.r * b.lo, hi = rev.r * b.hi;
-    const ses = +s.sessions, aov = +s.aov;
-    money = `<div class="rsec"><div class="eyebrow">What the leaks could cost</div><h2>An estimated ${fmt(lo, cur)} to ${fmt(hi, cur)} a month</h2>
-      <div class="money"><div class="box"><div class="eyebrow">At risk each month</div><div class="big">${fmt(lo, cur)} - ${fmt(hi, cur)}</div>
-        <div class="muted" style="font-size:13px">About ${fmt(lo * 12, cur)} to ${fmt(hi * 12, cur)} a year.</div>
-        <div class="formula">${fmt(rev.r, cur)}${rev.derived ? ' (sessions × CR × AOV)' : ''} × ${Math.round(b.lo * 100)}-${Math.round(b.hi * 100)}% (score band ${b.k === 'low' ? 'below 5' : b.k === 'mid' ? '5 to 7' : '7 and up'})</div></div>
-      ${ses > 0 && aov > 0 ? `<div class="box"><div class="eyebrow">Each +0.1% conversion rate</div><div class="big">+${fmt(ses * .001 * aov, cur)}</div>
-        <div class="muted" style="font-size:13px">per month at today's traffic and order value.</div>
-        <div class="formula">${ses.toLocaleString('en')} sessions × 0.1% × ${fmt(aov, cur)}</div></div>` : `<div class="box"><div class="eyebrow">Sharpen the number</div><p class="muted" style="font-size:13px;margin:6px 0 0">Share monthly sessions, conversion rate and order value and we will size each fix against your real numbers.</p></div>`}
-      </div><p class="muted" style="font-size:12px;margin-top:10px">This is a scenario range based on the audit score, not a promise. Real impact depends on traffic quality, pricing and execution.</p></div>`;
+    money = `<div class="rsec"><div class="eyebrow">What the leaks could cost</div><h2>${fmt(lo, cur)} to ${fmt(hi, cur)} a month</h2>
+      <p class="muted" style="margin:6px 0 0;font-size:13px">About ${fmt(lo * 12, cur)} to ${fmt(hi * 12, cur)} a year. A scenario range based on the audit score (${Math.round(b.lo * 100)}-${Math.round(b.hi * 100)}% of ${fmt(rev.r, cur)} monthly revenue), not a promise.</p></div>`;
   }
-  const rows = L, wins = act.filter(c => st(c.id) === 'pass');
-  const isP = s.mode === 'prospect';
+  const wins = act.filter(c => st(c.id) === 'pass'), isP = s.mode === 'prospect', hi3 = L.filter(l => l.i === 3).length;
+  const logo = s.logo ? `<span class="x">×</span><span class="clogo"><img src="${esc(s.logo)}" alt="" onerror="this.parentNode.previousSibling.remove();this.parentNode.remove()"></span>` : '';
   $('#report').innerHTML = `<div class="report">
     ${S.demo ? '<div class="illus">Example report - illustrative store, not a real audit</div>' : ''}
-    <div class="rhead"><div><div class="logo"><svg class="vlogo" style="height:22px;width:auto" viewBox="0 0 136.788 32.32" role="img" aria-label="VIKST"><use href="#vikst-logo"/></svg></div><div class="eyebrow" style="margin-top:10px">Conversion audit</div></div>
-      <div style="text-align:right"><b>${name}</b><div class="muted" style="font-size:13px">${esc(s.url)}<br>${date}${s.auditor ? ' · ' + esc(s.auditor) : ''}</div></div></div>
-    <div class="hero">${dial(sc)}<div>
-      <span class="verdict" style="background:${b.bg};color:${b.c}">${b.lbl}</span>
-      <h1 style="font-size:26px">${L.length} conversion leaks found, ${L.filter(l => l.i === 3).length} of them high impact.</h1>
-      <p class="muted" style="margin:0">We followed the path a shopper takes: entry page, collections, product page, cart and policies, on mobile, plus the market details that decide whether a visit becomes an order. ${answered} checks, ranked by what they cost you.</p>
-    </div></div>
-    <div class="bars">${CATS.map(c => { const v = catScore(c.id); return v === null ? '' : `<div class="bar"><span>${c.name}</span><span class="t"><i style="width:${v * 10}%;background:${colr(v)}"></i></span><b>${v.toFixed(1)}</b></div>`; }).join('')}</div>
-    <div class="rsec" style="margin-top:28px"><div class="eyebrow">Fix these first</div><h2>The ${top.length} biggest leaks</h2>
+    <div class="cover">
+      <div class="cv-top"><svg class="vlogo" viewBox="0 0 136.788 32.32" role="img" aria-label="VIKST"><use href="#vikst-logo"/></svg>${logo}
+        <div class="meta">${date}${s.auditor ? '<br>' + esc(s.auditor) : ''}</div></div>
+      <div class="cv-main"><div><div class="eyebrow">Conversion audit</div><h1>${name}</h1><div class="url">${esc(s.url)}</div>
+        <span class="verdict">${b.lbl}</span>
+        <p class="sum">${L.length} conversion leaks found across ${answered} checks, ${hi3} of them high impact. Ranked by what they cost you.</p></div>
+        ${dial(sc)}</div>
+    </div>
+    <div class="body">
+    <div class="rsec" style="border-top:0"><div class="eyebrow">Where you stand</div><h2>Score by area</h2>
+      <div class="bars">${CATS.map(c => { const v = catScore(c.id); return v === null ? '' : `<div class="bar"><span>${c.name}</span><span class="t"><i style="width:${v * 10}%;background:${colr(v)}"></i></span><b>${v.toFixed(1)}</b></div>`; }).join('')}</div></div>
+    ${numbersHtml(L)}
+    <div class="rsec"><div class="eyebrow">Fix these first</div><h2>The ${top.length} biggest leaks</h2>
       <div class="leaks">${top.map((l, i) => `<div class="leak"><div class="num">0${i + 1}</div><div>
         <div class="tags" style="margin:0 0 6px"><span class="tag ${l.i === 3 ? 'hi' : ''}">${l.i === 3 ? 'High' : l.i === 2 ? 'Medium' : 'Low'} impact</span><span class="tag">${CATS.find(c => c.id === l.cat).name}</span><span class="tag">${EFFLBL[l.e]}</span></div>
-        <h3 style="font-size:17px">${esc(l.t)}${l.status === 'partial' ? ' <span class="muted" style="font-weight:500">(partly there)</span>' : ''}</h3>
-        <p class="muted" style="margin:4px 0 0">${esc(l.why)}</p>
-        <dl class="move">${leakText(l) ? `<dt>What we saw</dt><dd>${esc(leakText(l))}</dd>` : ''}<dt>First move</dt><dd>${esc(l.fix)}</dd><dt>What VIKST builds</dt><dd>${esc(l.build)}</dd></dl>
+        <h3>${esc(l.t)}${l.status === 'partial' ? ' <span class="muted" style="font-weight:400">(partly there)</span>' : ''}</h3>
+        <dl class="move">${leakText(l) ? `<dt>What we saw</dt><dd>${esc(leakText(l))}</dd>` : ''}<dt>The fix</dt><dd>${esc(l.fix)}</dd></dl>
       </div></div>`).join('') || '<p class="muted">No leaks found. Impressive.</p>'}</div></div>
     ${money}
     <div class="rsec"><div class="eyebrow">Roadmap</div><h2>What we would do, in order</h2>
-      <div class="road"><div class="col"><h3>Week 1-2 · Quick wins</h3><ul>${li(quick)}</ul></div>
-      <div class="col"><h3>Week 3-6 · Builds</h3><ul>${li(mid)}</ul></div>
-      <div class="col"><h3>Month 2+ · Projects</h3><ul>${li(big)}</ul></div></div></div>
-    ${packagesHtml(L, sc)}
-    <div class="rsec"><div class="eyebrow">All findings</div><h2>Every leak, biggest first</h2>
+      <div class="road"><div class="col"><div class="eyebrow">Week 1-2</div><h3>Quick wins</h3><ul>${li(quick)}</ul></div>
+      <div class="col"><div class="eyebrow">Week 3-6</div><h3>Builds</h3><ul>${li(mid)}</ul></div>
+      <div class="col"><div class="eyebrow">Month 2+</div><h3>Projects</h3><ul>${li(big)}</ul></div></div></div>
+    ${S.full ? `<div class="rsec"><div class="eyebrow">All findings</div><h2>Every leak, biggest first</h2>
       <table><thead><tr><th>Status</th><th>Check</th><th>Area</th><th>Notes</th></tr></thead><tbody>
-      ${rows.map(c => { const r = S.checks[c.id]; return `<tr><td><span class="st ${r.status}">${r.status.toUpperCase()}</span></td><td><b style="font-weight:600">${esc(c.t)}</b>${r.status !== 'pass' ? `<div class="muted" style="font-size:12px">${esc(c.fix)}</div>` : ''}</td><td class="muted">${CATS.find(x => x.id === c.cat).name}</td><td class="muted" style="font-size:12px">${esc(r.note || r.evidence || '')}</td></tr>`; }).join('')}
-      </tbody></table>
-      ${wins.length ? `<h3 style="margin-top:26px">Already working (${wins.length})</h3><div class="wins">${wins.map(c => `<span>✓ ${esc(c.t)}</span>`).join('')}</div>` : ''}</div>
-    <div class="cta"><div><h2>${isP ? 'Not sure which fits?' : 'Next step'}</h2><p class="muted" style="margin:4px 0 0">${isP ? 'Book a free 20-minute call. We walk you through this report, check it against your numbers and scope the right package with you. Nothing to sign.' : 'Pick a package and we will send the scope and timeline this week.'}</p></div>
+      ${L.map(c => { const r = S.checks[c.id]; return `<tr><td><span class="st ${r.status}">${r.status.toUpperCase()}</span></td><td><b style="font-weight:500">${esc(c.t)}</b><div class="muted" style="font-size:12px">${esc(c.fix)}</div></td><td class="muted">${CATS.find(x => x.id === c.cat).name}</td><td class="muted" style="font-size:12px">${esc(r.note || r.evidence || '')}</td></tr>`; }).join('')}
+      </tbody></table></div>` : ''}
+    ${wins.length ? `<div class="rsec"><div class="eyebrow">Already working</div><h2>${wins.length} things you do well</h2><div class="wins">${wins.slice(0, S.full ? 99 : 8).map(c => `<span>✓ ${esc(c.t)}</span>`).join('')}${!S.full && wins.length > 8 ? `<span class="more">+${wins.length - 8} more</span>` : ''}</div></div>` : ''}
+    <div class="cta"><div><h2>${isP ? 'Want to walk through it?' : 'Next step'}</h2><p class="muted" style="margin:4px 0 0">${isP ? 'Book a free 20-minute call. We go through this report together and agree on what to fix first. Nothing to sign.' : 'Tell us which fixes to start with and we will send the scope and timeline this week.'}</p></div>
       ${s.ctaUrl ? `<a href="${esc(s.ctaUrl)}" target="_blank" rel="noopener">${isP ? 'Book a call' : 'Reply to start'} →</a>` : ''}</div>
+    </div>
   </div>`;
 }
-
-/* One-time packages. Third card adapts: Migration when the store is off Shopify, Tailored otherwise. */
-const PACKS = {
-  express:{name:'CRO Express', time:'2-3 weeks', fits:'Your theme works, it just leaks. We fix what this audit found, nothing more.',
-    inc:['The quick wins and top leaks from this report, built on your current theme','Custom sections where an app or a setting will not do','Mobile-first QA on real devices','Before/after check of the fixed pages']},
-  custom:{name:'Custom Store', time:'5-8 weeks', fits:'The full VIKST recipe: a store designed around your brand, with conversion built in from day one.',
-    inc:['Brand deep dive: positioning, customer, competitors','Custom Figma design for home, collection, product and cart','Custom Shopify build, every section editable by your team','Every leak in this report designed out, not patched','Speed, tracking and Arabic/RTL where needed']},
-  migrate:{name:'Move to Shopify', time:'8-12 weeks', fits:'Everything in Custom Store, rebuilt on Shopify.',
-    inc:['Everything in Custom Store','Products, customers and order history migrated','URL redirects to keep your Google rankings','Payments, shipping, apps and tracking set up and tested']},
-  tailored:{name:'Tailored', time:'Scoped together', fits:'Need something in between? We scope it around your goals and budget.',
-    inc:['Pick the pages and fixes that matter most to you','Mix of fixes on your current theme and new custom sections','Phased delivery if you prefer to spread it out','Fixed scope and timeline agreed before we start']},
-};
-function pickPackage(L, sc){
-  const p = S.store.platform || 'Shopify';
-  if (p !== 'Shopify') return {id:'migrate', why:`you are on ${p}; moving to Shopify unlocks the conversion tools this audit recommends.`};
-  const bigFails = L.filter(l => l.e !== 'S' && l.status === 'fail').length, hi = L.filter(l => l.i === 3).length;
-  if (sc < 6.5 || (sc < 7.5 && bigFails >= 5) || ['entry','pdp'].filter(c => (catScore(c) ?? 10) < 6).length === 2)
-    return {id:'custom', why:`with a ${sc.toFixed(1)} score and ${hi} high-impact leaks across the core pages, patching the theme would cost almost as much as designing it right.`};
-  return {id:'express', why:`the store's foundations are solid (${sc.toFixed(1)}/10); fixing the ${L.length} leaks on your current theme is the fastest return.`};
-}
-function packagesHtml(L, sc){
-  const pr = pickPackage(L, sc), third = (S.store.platform || 'Shopify') !== 'Shopify' ? 'migrate' : 'tailored';
-  const quick = L.filter(l => l.e === 'S').length;
-  const covers = {express:`Fixes ${Math.min(L.length, quick + 3)} of the ${L.length} leaks found`, custom:`Fixes all ${L.length} leaks found`, migrate:`Fixes all ${L.length} leaks found`, tailored:'You choose which leaks to fix'};
-  return `<div class="rsec"><div class="eyebrow">How we fix it</div><h2>One project, three ways to run it</h2>
-    <div class="pk">${['express','custom',third].map(id => { const k = PACKS[id]; return `<div class="col ${id === pr.id ? 'rec' : ''}">
-      ${id === pr.id ? '<span class="badge">Recommended</span>' : ''}<div class="time">${k.time}</div><h3>${k.name}</h3>
-      <div class="fits">${k.fits}</div><div class="covers">${covers[id]}</div><ul>${k.inc.map(i => `<li>${i}</li>`).join('')}</ul></div>`; }).join('')}</div>
-    <div class="why-rec"><b>Why ${PACKS[pr.id].name} for ${esc(S.store.name || 'you')}:</b> ${esc(pr.why)}</div></div>`;
-}
+$('#bFull').onclick = () => { S.full = !S.full; save(); renderReport(); };
 
 function waSummary(){
   const sc = overall(); if (sc === null) return '';
   const s = S.store, L = leaks(), b = band(sc), rev = revenue();
   let t = `Hi! We ran a conversion audit on *${s.name || s.url}* 👀\n\n*Score: ${sc.toFixed(1)}/10* - ${b.lbl.toLowerCase()}\n${L.length} leaks found, ${L.filter(l => l.i === 3).length} high impact.\n\n*Top fixes:*\n`;
   t += L.slice(0, 3).map(l => `• ${l.t}: ${l.fix}`).join('\n');
-  const pr = pickPackage(L, sc);
-  t += `\n\n*What we'd recommend:* ${PACKS[pr.id].name} (${PACKS[pr.id].time}) - ${pr.why}`;
+  const n = numbers();
+  if (n.cr) t += `\n\n*Conversion rate:* ${n.cr.toFixed(2)}% - ${crRate(n.cr).lbl.toLowerCase()} (Shopify average is ~${CR_AVG}%)`;
   if (rev) t += `\n\nOn ~${fmt(rev.r, s.cur)}/month that is roughly *${fmt(rev.r * b.lo, s.cur)} - ${fmt(rev.r * b.hi, s.cur)}* at risk each month (estimate, not a promise).`;
   t += `\n\nFull report attached. ${s.mode === 'prospect' ? 'Happy to walk you through it on a quick call 🙌' : 'Let us know and we will start on the quick wins 🚀'}\n\n// ${s.auditor || 'VIKST'}`;
   return t;

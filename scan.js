@@ -87,6 +87,10 @@
     out.meta.lang = lang ? lang[1] : '';
     const hreflangs = [...new Set([...home.matchAll(/hreflang="([a-zA-Z-]+)"/g)].map(m => m[1]))].sort();
     out.meta.hreflang = hreflangs;
+    // Store logo: first <img> whose class/alt/id says logo (Shopify themes: header__heading-logo, header-logo__image)
+    const lg = find('<img\\b[^>]*(?:class|alt|id)="[^"]*logo[^"]*"[^>]*>', home);
+    const lsrc = lg && (find('\\ssrc="([^"]+)"', lg[0]) || find('srcset="([^"\\s]+)', lg[0]));
+    out.meta.logo = lsrc ? new URL(unescape(lsrc[1]), base).href : '';
 
     // ---- Product (products.json on Shopify, else first /products/ link)
     let product = null, pdp = '', handle = '';

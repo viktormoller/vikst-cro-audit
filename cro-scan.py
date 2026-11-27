@@ -116,6 +116,9 @@ def scan(raw_url):
     out["meta"]["lang"] = lang.group(1) if lang else ""
     hreflangs = sorted(set(re.findall(r'hreflang="([a-zA-Z-]+)"', home)))
     out["meta"]["hreflang"] = hreflangs
+    lg = find(r'<img\b[^>]*(?:class|alt|id)="[^"]*logo[^"]*"[^>]*>', home)
+    lsrc = lg and (find(r'\ssrc="([^"]+)"', lg.group(0)) or find(r'srcset="([^"\s]+)', lg.group(0)))
+    out["meta"]["logo"] = urljoin(base, html.unescape(lsrc.group(1))) if lsrc else ""
 
     # ---- Product (via products.json on Shopify, else first /products/ link)
     product, pdp, handle = None, "", ""
