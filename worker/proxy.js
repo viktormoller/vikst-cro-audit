@@ -3,7 +3,7 @@
 // to fetch a store's public pages. GET /?url=https://store.com/path
 // Locked to the audit page's origin, public http(s) pages only, text only, 4 MB cap.
 
-const ALLOWED_ORIGINS = ['https://settimith.github.io', 'null', 'http://localhost', 'http://127.0.0.1'];
+const ALLOWED_ORIGINS = ['https://viktormoller.github.io', 'https://settimith.github.io', 'null', 'http://localhost', 'http://127.0.0.1'];
 const UA = 'VIKST-CRO-Audit/1.0 (public-page conversion audit)';
 const MAX_BYTES = 4 * 1024 * 1024;
 
